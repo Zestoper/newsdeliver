@@ -1,3 +1,4 @@
+import os
 import sys
 
 # Render 로그에 print가 바로 찍히도록 줄 단위로 내보낸다 (기본은 버퍼에 모였다가 늦게 찍힘)
@@ -484,8 +485,10 @@ app.add_middleware(ProxyHeadersMiddleware, trusted_hosts="*")
 app.add_middleware(
     CORSMiddleware,
     # 프론트엔드 주소가 있으면 그 주소와 로컬 개발 주소만 허용한다
+    # CORS_ORIGINS 에 쉼표로 더 넣으면 도메인을 옮겨도 예전 주소(vercel.app)가 계속 동작한다
     allow_origins=(
-        [settings.FRONTEND_URL.rstrip("/"), "http://localhost:5173", "http://127.0.0.1:5173"]
+        [settings.FRONTEND_URL.rstrip("/"), "http://localhost:5173", "http://127.0.0.1:5173",
+         *[o.strip().rstrip("/") for o in os.getenv("CORS_ORIGINS", "").split(",") if o.strip()]]
         if settings.FRONTEND_URL else ["*"]
     ),
     allow_methods=["*"],
