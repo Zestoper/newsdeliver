@@ -7,6 +7,7 @@ from sqlalchemy import text, bindparam
 from app.database import engine
 from app.config import settings
 from app.services.published_at import PUBLISHED_AT_SQL, from_rfc822
+from app.services.categorize import classify
 
 CLIENT_ID = settings.NAVER_CLIENT_ID
 CLIENT_SECRET = settings.NAVER_CLIENT_SECRET
@@ -378,13 +379,17 @@ def fetch_and_save_news():
             if category_name == "국제" and not is_international(title, _clean_title(item.get("description", ""))):
                 continue  # 국제 검색에 걸린 국내 기사 — 다른 카테고리에서 다시 걸리면 그쪽으로 저장된다
             seen_titles.add(title)
+            # 검색어 단어만 걸린 기사는 제목 · 요약 단서로 맞는 분류로 옮긴다
+            desc = _clean_title(item.get("description", ""))
+            picked = classify(title, desc, category_name)
+            category_id = category_map.get(picked) or category_map[category_name]
             items.append({
                 "title": title,
-                "description": _clean_title(item["description"]),
+                "description": desc,
                 "source": extract_press_name(item.get("originallink", ""))[:255],
                 "link": link,
                 "naver_link": naver_link,
-                "category_id": category_map[category_name],
+                "category_id": category_id,
                 "published_at": from_rfc822(item.get("pubDate")),
             })
     if not items:
