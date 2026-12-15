@@ -19,13 +19,14 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--days", type=int, default=30)
     ap.add_argument("--apply", action="store_true")
+    ap.add_argument("--samples", type=int, default=3, help="이동 방향마다 보여 줄 예시 제목 수")
     args = ap.parse_args()
 
     with engine.connect() as conn:
         cats = {r.name: r.id for r in conn.execute(text("SELECT id, name FROM categories"))}
         names = {v: k for k, v in cats.items()}
         rows = conn.execute(text("""
-            SELECT n.id, n.title, LEFT(COALESCE(n.content, ''), 300) AS content, n.category_id
+            SELECT n.id, n.title, LEFT(COALESCE(n.content, ''), 150) AS content, n.category_id
             FROM news n
             WHERE COALESCE(n.is_global, 0) = 0 AND n.category_id IS NOT NULL
               AND n.created_at >= NOW() - make_interval(days => :days)
@@ -33,6 +34,7 @@ def main() -> None:
 
         moves: dict[int, list[int]] = {}
         flow = Counter()
+        examples: dict[tuple[str, str], list[str]] = {}
         for r in rows:
             cur = names.get(r.category_id)
             if not cur or cur == "국제":
@@ -41,10 +43,15 @@ def main() -> None:
             if new != cur and new in cats:
                 moves.setdefault(cats[new], []).append(r.id)
                 flow[(cur, new)] += 1
+                ex = examples.setdefault((cur, new), [])
+                if len(ex) < args.samples:
+                    ex.append(r.title[:60])
 
         print(f"최근 {args.days}일 국내 기사 {len(rows)}건 중 {sum(flow.values())}건 분류 변경")
         for (a, b), n in flow.most_common():
             print(f"  {a} → {b}: {n}건")
+            for t in examples.get((a, b), []):
+                print(f"      · {t}")
 
         if args.apply and moves:
             for cid, ids in moves.items():

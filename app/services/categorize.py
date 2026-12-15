@@ -41,14 +41,23 @@ def _hits(text: str, words: list[str]) -> int:
 
 
 def classify(title: str, description: str, searched: str) -> str:
-    """제목 · 요약으로 분류를 고른다. '국제'는 따로 판단하므로 검색한 분류가 국제면 그대로 둔다."""
-    if searched == "국제":
+    """제목 · 요약으로 분류를 고른다. 잘 맞던 기사는 건드리지 않도록 보수적으로 옮긴다.
+
+    1) 검색한 분류의 단서가 제목이나 요약에 하나라도 있으면 그대로 둔다.
+    2) 없을 때만, 제목에 단서가 나온 다른 분류 중 점수(제목 2점 · 요약 1점)가 가장 높은 곳으로 옮긴다.
+    3) 제목에 단서가 있는 분류가 없으면 검색한 분류를 그대로 쓴다.
+    '국제'는 따로 판단하므로 검색한 분류가 국제면 그대로 둔다.
+    """
+    if searched == "국제" or searched not in CATEGORY_HINTS:
         return searched
-    best, best_score = searched, 0.0
+    if _hits(title, CATEGORY_HINTS[searched]) or _hits(description, CATEGORY_HINTS[searched]):
+        return searched
+    best, best_score = searched, 0
     for name, words in CATEGORY_HINTS.items():
-        score = 2 * _hits(title, words) + _hits(description, words)
-        if name == searched and score:
-            score += 0.5
+        in_title = _hits(title, words)
+        if not in_title:
+            continue
+        score = 2 * in_title + _hits(description, words)
         if score > best_score:
             best, best_score = name, score
     return best
