@@ -7,7 +7,7 @@ export default function Footer() {
       <div className="footer-inner">
         <div className="footer-logo" style={{ display: 'flex', alignItems: 'center', gap: 8, justifyContent: 'center' }}>
           <LogoMark size={28} />
-          <span><span style={{ color: '#ff6b6b' }}>News</span>Deliver</span>
+          <span><span style={{ color: '#D42B2B' }}>News</span>Deliver</span>
         </div>
         <p className="footer-desc">카테고리 기반 뉴스 큐레이션 플랫폼</p>
         <div className="footer-links">

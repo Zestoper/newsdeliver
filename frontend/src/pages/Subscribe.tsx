@@ -1,6 +1,6 @@
 import { useRef, useState, type FormEvent } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import { CircleCheck, Clock, FileText, Info, LayoutGrid, Lock, MailOpen, Sunrise, Sunset, TriangleAlert } from 'lucide-react'
+import { Check, CircleCheck, Lock, TriangleAlert } from 'lucide-react'
 import Layout from '../components/Layout'
 import { api } from '../lib/api'
 import { useAuth } from '../lib/auth'
@@ -39,15 +39,40 @@ function loadToss(): Promise<void> {
   })
 }
 
-const benefit = (Icon: typeof FileText, title: string, desc: string) => (
-  <div className="sub-benefit-card" style={{ background: 'white', borderRadius: 12, padding: 24, boxShadow: '0 2px 10px rgba(0,0,0,0.06)', display: 'flex', gap: 16, alignItems: 'flex-start' }}>
-    <div style={{ flexShrink: 0, width: 42, height: 42, background: '#fff0f0', color: '#c00', borderRadius: 10, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 20 }}><Icon size="1em" /></div>
-    <div>
-      <h3 style={{ fontSize: 14, fontWeight: 800, color: '#1a1a1a', margin: '0 0 6px' }}>{title}</h3>
-      <p style={{ fontSize: 13, color: '#666', lineHeight: 1.7, margin: 0 }}>{desc}</p>
-    </div>
-  </div>
-)
+const STEPS = [
+  ['카테고리 고르기', '국내 · 해외 9개 중 원하는 것만'],
+  ['이메일 · 결제', '받을 주소를 적고 구독 시작'],
+  ['메일 인증', '받은 메일의 링크 누르기'],
+  ['하루 두 번 받기', '카테고리별 최신 뉴스 5건'],
+]
+
+const BENEFITS = [
+  ['AI 요약', '긴 기사도 3~4줄로'],
+  ['맞춤 구성', '고른 카테고리만 모아서'],
+  ['자동 수집', '발송 직전 최신 기사로'],
+  ['앱 설치 없이', '메일함에서 바로 읽기'],
+]
+
+function Steps() {
+  return (
+    <section className="sb-card">
+      <h2 className="sb-h2">어떻게 받나요?</h2>
+      <ol className="sb-steps">
+        {STEPS.map(([t, d], i) => (
+          <li key={t}><b className="sb-step-no">{i + 1}</b><strong>{t}</strong><span>{d}</span></li>
+        ))}
+      </ol>
+    </section>
+  )
+}
+
+function Benefits() {
+  return (
+    <section className="sb-benefits">
+      {BENEFITS.map(([k, t]) => <div key={k} className="sb-benefit"><span>{k}</span><strong>{t}</strong></div>)}
+    </section>
+  )
+}
 
 export default function Subscribe() {
   const { user } = useAuth()
@@ -57,6 +82,7 @@ export default function Subscribe() {
   const [result, setResult] = useState<{ text: string; ok: boolean } | null>(null)
   const [email, setEmail] = useState('')
   const [newEmail, setNewEmail] = useState('')
+  const [agreed, setAgreed] = useState(false)
   const [busy, setBusy] = useState(false)
   const [msg, setMsg] = useState<{ text: string; type: 'success' | 'error' } | null>(() => {
     if (params.get('verified') === '1') return { text: '이메일 인증이 완료되었습니다! 구독이 활성화되었어요.', type: 'success' }
@@ -64,7 +90,6 @@ export default function Subscribe() {
     if (params.get('pay_error') === '1') return { text: '결제가 완료되지 않았어요. 다시 시도해주세요.', type: 'error' }
     return null
   })
-
   // 누르는 즉시 화면부터 바꾸고 저장은 뒤에서 한다 (Render 서버가 자고 있으면 응답까지 수십 초 걸려서)
   // 같은 카테고리를 빠르게 여러 번 눌러도 요청이 순서대로 가도록 카테고리별로 줄을 세운다
   const saveQueue = useRef<Record<string, Promise<void>>>({})
@@ -137,120 +162,119 @@ export default function Subscribe() {
 
   const cats = (data?.categories ?? []).filter((c) => CAT_LIST.includes(c.name))
   const subscribedIds = tab === 'global' ? data?.global_subscribed_ids ?? [] : data?.domestic_subscribed_ids ?? []
+  const subscribed = !!data?.is_subscribed
 
   return (
     <Layout title="구독하기">
       <div className="pg-subscribe">
-        <div className="subscribe-container">
-          <h1>구독 서비스</h1>
-          <p className="sub-desc">관심 카테고리를 선택하고 이메일을 입력하세요.</p>
+        <section className="sb-intro">
+          <p className="sb-eyebrow">NewsDeliver 뉴스레터</p>
+          <h1>관심 있는 뉴스만 골라<br />하루 두 번 메일로 받아 보세요</h1>
+          <p className="sb-lead">AI가 기사를 3~4줄로 요약해서 아침 7:30 · 저녁 6:30에 보내 드려요</p>
+        </section>
 
-          {msg && <div className={`message ${msg.type}`}>{msg.text}</div>}
-
-          {user ? (
-            <>
-              <div className="news-type-tabs">
-                <button className={`type-tab${tab === 'domestic' ? ' active' : ''}`} onClick={() => { setTab('domestic'); setResult(null) }}>국내</button>
-                <button className={`type-tab${tab === 'global' ? ' active' : ''}`} onClick={() => { setTab('global'); setResult(null) }}>해외</button>
-              </div>
-
-              <div className="category-grid">
-                {!data && Array.from({ length: 9 }, (_, i) => <span key={i} className="category-btn skeleton" style={{ minHeight: 44 }} />)}
-                {cats.map((c) => (
-                  <button key={c.id} className={`category-btn${subscribedIds.includes(c.id) ? ' subscribed' : ''}`} onClick={() => toggleCategory(c, tab === 'global')}>
-                    {c.name}
-                  </button>
-                ))}
-              </div>
-
-              <p style={{ marginTop: 12, fontSize: 14, color: result?.ok ? '#2f9e44' : '#868e96', minHeight: 21 }}>{result?.text}</p>
-
-              <div className="email-section-box">
-                <p className="sub-desc">뉴스레터를 받을 이메일을 입력하세요.</p>
-                {data?.is_subscribed ? (
-                  <>
-                    <p style={{ fontSize: 14, color: '#2f9e44', marginBottom: 12 }}>
-                      <CircleCheck size="1em" /> 현재 구독 중: <strong>{data.current_email}</strong>{' '}
-                      {data.is_verified
-                        ? <span style={{ background: '#d3f9d8', color: '#2f9e44', padding: '2px 8px', borderRadius: 10, fontSize: 12, whiteSpace: 'nowrap', display: 'inline-block' }}>인증완료</span>
-                        : <span style={{ background: '#fff3cd', color: '#856404', padding: '2px 8px', borderRadius: 10, fontSize: 12 }}><TriangleAlert size="1em" /> 인증 필요 — 발송된 이메일을 확인해주세요</span>}
+        <div className="sb-layout">
+          <div className="sb-main">
+            {msg && <div className={`message ${msg.type}`}>{msg.text}</div>}
+            {user ? (
+              <>
+                <section className="sb-card">
+                  <div className="sb-card-head">
+                    <h2 className="sb-h2"><span className="sb-no">1</span>관심 카테고리 고르기</h2>
+                    <div className="sb-seg" role="tablist">
+                      <button type="button" role="tab" aria-selected={tab === 'domestic'} className={tab === 'domestic' ? 'on' : ''} onClick={() => { setTab('domestic'); setResult(null) }}>국내</button>
+                      <button type="button" role="tab" aria-selected={tab === 'global'} className={tab === 'global' ? 'on' : ''} onClick={() => { setTab('global'); setResult(null) }}>해외</button>
+                    </div>
+                  </div>
+                  <p className="sb-sub">누르는 즉시 저장돼요 · 국내와 해외를 따로 고를 수 있어요</p>
+                  <div className="sb-cats">
+                    {!data && Array.from({ length: 9 }, (_, i) => <span key={i} className="sb-cat skeleton" />)}
+                    {cats.map((c) => {
+                      const on = subscribedIds.includes(c.id)
+                      return (
+                        <button key={c.id} type="button" aria-pressed={on} className={`sb-cat${on ? ' on' : ''}`} onClick={() => toggleCategory(c, tab === 'global')}>
+                          <span className="sb-box" aria-hidden="true">{on && <Check size={13} strokeWidth={3} />}</span>{c.name}
+                        </button>
+                      )
+                    })}
+                  </div>
+                  {result && (
+                    <p className={`sb-toast${result.ok ? '' : ' off'}`} role="status">
+                      {result.ok && <Check size={15} strokeWidth={2.6} />}{result.text}
                     </p>
-                    <form className="email-form" style={{ marginBottom: 10 }} onSubmit={(e) => { e.preventDefault(); subscribeDirect(newEmail.trim()) }}>
-                      <input type="email" placeholder="새 이메일 주소 입력" value={newEmail} onChange={(e) => setNewEmail(e.target.value)} required />
-                      <button type="submit" className="btn-subscribe" disabled={busy}>이메일 변경</button>
+                  )}
+                </section>
+
+                <section className="sb-card">
+                  <h2 className="sb-h2"><span className="sb-no">2</span>받을 이메일</h2>
+                  {subscribed ? (
+                    <>
+                      <p className="sb-status">
+                        <CircleCheck size={16} /> 지금 <strong>{data?.current_email}</strong> 로 받고 있어요
+                        {data?.is_verified
+                          ? <span className="sb-pill ok">인증완료</span>
+                          : <span className="sb-pill warn"><TriangleAlert size={12} /> 인증 필요 · 받은 메일을 확인해 주세요</span>}
+                      </p>
+                      <form className="sb-email-row" onSubmit={(e) => { e.preventDefault(); subscribeDirect(newEmail.trim()) }}>
+                        <label htmlFor="sb-new-mail" className="sb-label">바꿀 이메일</label>
+                        <input id="sb-new-mail" type="email" placeholder="새 이메일 주소" value={newEmail} onChange={(e) => setNewEmail(e.target.value)} required />
+                        <button type="submit" className="sb-btn-line" disabled={busy}>이메일 변경</button>
+                      </form>
+                    </>
+                  ) : (
+                    <form id="sb-form" onSubmit={pay}>
+                      <label htmlFor="sb-mail" className="sb-label">이메일 주소</label>
+                      <input id="sb-mail" className="sb-input" type="email" placeholder="example@email.com" value={email} onChange={(e) => setEmail(e.target.value)} required />
+                      <p className="sb-hint">{data?.skip_payment ? '이 주소로 인증 메일이 가요. 인증을 마치면 발송이 시작돼요' : '결제 후 이 주소로 인증 메일이 가요. 인증을 마쳐야 발송이 시작돼요'}</p>
                     </form>
-                    <button type="button" onClick={unsubscribe} className="btn-unsubscribe">구독 취소</button>
-                  </>
+                  )}
+                </section>
+              </>
+            ) : (
+              <section className="sb-card sb-login">
+                <Lock size={36} aria-hidden="true" />
+                <h2 className="sb-h2">로그인하고 구독을 시작하세요</h2>
+                <p className="sb-sub">카테고리 선택과 뉴스레터 구독은 로그인 후에 할 수 있어요</p>
+                <Link to="/login" className="sb-btn">로그인하기</Link>
+                <p className="sb-hint">계정이 없으신가요? <Link to="/signup" className="sb-link">회원가입</Link></p>
+              </section>
+            )}
+          </div>
+
+          <aside className="sb-side">
+            <section className="sb-price">
+              <span className="sb-price-label">1개월 구독</span>
+              <strong className="sb-price-num">₩{SUB_PRICE.toLocaleString()}<small> / 월</small></strong>
+              <div className="sb-chips"><span>오전 7:30</span><span>오후 6:30</span><span>카테고리별 5건</span></div>
+            </section>
+            {user && (
+              <section className="sb-card sb-bill">
+                <h2 className="sb-h3">{subscribed ? '구독 정보' : '결제 정보'}</h2>
+                <div className="sb-line"><span>국내 카테고리</span><b>{data?.domestic_subscribed_ids.length ?? 0}개</b></div>
+                <div className="sb-line"><span>해외 카테고리</span><b>{data?.global_subscribed_ids.length ?? 0}개</b></div>
+                <div className="sb-line"><span>발송</span><b>하루 2회</b></div>
+                {subscribed ? (
+                  <button type="button" onClick={unsubscribe} className="sb-btn-text">구독 취소</button>
                 ) : (
                   <>
-                    <form className="email-form" onSubmit={pay}>
-                      <input type="email" placeholder="example@email.com" value={email} onChange={(e) => setEmail(e.target.value)} required />
-                      <button type="submit" className="btn-subscribe" disabled={busy || !data}>
-                        {data?.skip_payment ? '인증 메일 받기' : '구독하기'}
-                      </button>
-                    </form>
-                    <p style={{ fontSize: 12, color: '#adb5bd', marginTop: 8 }}>
-                      {data?.skip_payment
-                        ? '이메일 인증을 완료하면 구독이 활성화됩니다. (테스트 모드 — 결제 생략)'
-                        : '월 2,900원 · 결제 후 이메일 인증을 완료하면 구독이 활성화됩니다.'}
-                    </p>
+                    <div className="sb-total"><b>결제 금액</b><b>{data?.skip_payment ? '테스트 모드 · 결제 생략' : `월 ${SUB_PRICE.toLocaleString()}원`}</b></div>
+                    <label className="sb-agree">
+                      <input type="checkbox" checked={agreed} onChange={(e) => setAgreed(e.target.checked)} />
+                      <span>[필수] {data?.skip_payment ? '이용약관' : '정기 결제와 이용약관'}에 동의해요</span>
+                    </label>
+                    <button type="submit" form="sb-form" className="sb-btn" disabled={!agreed || busy || !data}>
+                      {data?.skip_payment ? '인증 메일 받기' : `월 ${SUB_PRICE.toLocaleString()}원으로 구독 시작하기`}
+                    </button>
+                    <p className="sb-hint">결제 후 이메일 인증을 마치면 구독이 시작돼요. 구독 중에는 여기서 이메일 변경과 구독 취소를 할 수 있어요</p>
                   </>
                 )}
-              </div>
-            </>
-          ) : (
-            <div className="email-section-box" style={{ textAlign: 'center', padding: '48px 32px' }}>
-              <div style={{ fontSize: 48, marginBottom: 16, color: '#adb5bd', display: 'flex', justifyContent: 'center' }}><Lock size="1em" /></div>
-              <h2 style={{ fontSize: 18, fontWeight: 800, color: '#1a1a1a', marginBottom: 10 }}>로그인이 필요한 서비스입니다</h2>
-              <p style={{ fontSize: 14, color: '#777', marginBottom: 28, lineHeight: 1.7 }}>
-                뉴스레터 구독과 카테고리 설정을 이용하려면<br />먼저 로그인해주세요.
-              </p>
-              <Link to="/login" className="login-cta">로그인하기</Link>
-              <p style={{ marginTop: 16, fontSize: 13, color: '#adb5bd' }}>
-                계정이 없으신가요? <Link to="/signup" style={{ color: '#c00', fontWeight: 600, textDecoration: 'none' }}>회원가입</Link>
-              </p>
-            </div>
-          )}
+              </section>
+            )}
+          </aside>
         </div>
-
-        <div className="sub-info-wrap" style={{ maxWidth: 760, margin: '0 auto 64px', padding: '0 24px' }}>
-          <div style={{ marginBottom: 40 }}>
-            <p className="sub-eyebrow">Benefits</p>
-            <h2 style={{ fontSize: 20, fontWeight: 800, color: '#1a1a1a', margin: '0 0 20px' }}>구독하면 이런 점이 좋아요</h2>
-            <div className="sub-benefits-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(2,1fr)', gap: 16 }}>
-              {benefit(FileText, 'AI가 요약한 핵심 뉴스', '긴 기사를 읽을 필요 없이 AI가 3~4줄로 압축한 요약으로 핵심을 빠르게 파악하세요.')}
-              {benefit(LayoutGrid, '내 관심사만 골라서', '정치·경제·IT·문화 등 9개 카테고리 중 원하는 것만 선택해 맞춤 뉴스레터를 받아보세요.')}
-              {benefit(Clock, '항상 최신 뉴스', '2시간마다 뉴스를 자동 수집해 가장 최신 기사를 이메일로 전달합니다.')}
-              {benefit(MailOpen, 'inbox에서 바로 확인', '앱 설치 없이 이메일 하나로 오늘의 뉴스를 바로 확인할 수 있습니다.')}
-            </div>
-          </div>
-
-          <div style={{ background: 'white', borderRadius: 14, padding: 32, boxShadow: '0 2px 10px rgba(0,0,0,0.06)' }}>
-            <p className="sub-eyebrow">Schedule</p>
-            <h2 style={{ fontSize: 20, fontWeight: 800, color: '#1a1a1a', margin: '0 0 6px' }}>언제 메일이 오나요?</h2>
-            <p style={{ fontSize: 14, color: '#777', margin: '0 0 28px', lineHeight: 1.7 }}>뉴스레터는 하루 두 번, 정해진 시간에 자동으로 발송됩니다.</p>
-            <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap' }}>
-              <div style={{ flex: 1, minWidth: 200, background: 'linear-gradient(135deg,#fff8e1,#fffde7)', borderRadius: 12, padding: 24, borderLeft: '4px solid #f59f00' }}>
-                <div style={{ fontSize: 28, marginBottom: 10, color: '#e67700' }}><Sunrise size="1em" /></div>
-                <div style={{ fontSize: 22, fontWeight: 900, color: '#e67700', letterSpacing: '-0.5px', marginBottom: 6 }}>오전 7:30</div>
-                <div style={{ fontSize: 14, fontWeight: 700, color: '#1a1a1a', marginBottom: 4 }}>아침 뉴스레터</div>
-                <p style={{ fontSize: 13, color: '#666', lineHeight: 1.7, margin: 0 }}>하루를 시작하기 전, 어젯밤부터 오늘 아침까지의 주요 뉴스를 정리해 드려요.</p>
-              </div>
-              <div style={{ flex: 1, minWidth: 200, background: 'linear-gradient(135deg,#e8f4fd,#dbeafe)', borderRadius: 12, padding: 24, borderLeft: '4px solid #339af0' }}>
-                <div style={{ fontSize: 28, marginBottom: 10, color: '#1971c2' }}><Sunset size="1em" /></div>
-                <div style={{ fontSize: 22, fontWeight: 900, color: '#1971c2', letterSpacing: '-0.5px', marginBottom: 6 }}>오후 6:30</div>
-                <div style={{ fontSize: 14, fontWeight: 700, color: '#1a1a1a', marginBottom: 4 }}>저녁 뉴스레터</div>
-                <p style={{ fontSize: 13, color: '#666', lineHeight: 1.7, margin: 0 }}>퇴근 후 오늘 하루 있었던 주요 뉴스를 한눈에 확인하세요.</p>
-              </div>
-            </div>
-            <div style={{ marginTop: 20, background: '#f8f9fa', borderRadius: 10, padding: '16px 20px', display: 'flex', alignItems: 'center', gap: 12 }}>
-              <span style={{ fontSize: 18, color: '#868e96' }}><Info size="1em" /></span>
-              <p style={{ fontSize: 13, color: '#555', lineHeight: 1.7, margin: 0 }}>
-                카테고리별로 최신 뉴스 <strong style={{ color: '#1a1a1a' }}>5건</strong>을 선별해 발송합니다.
-                새 기사가 없는 경우에도 최근 기사로 채워 빠짐없이 보내드립니다.
-              </p>
-            </div>
-          </div>
+        <div className="sb-more">
+          <Steps />
+          <Benefits />
         </div>
       </div>
     </Layout>

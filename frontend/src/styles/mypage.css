@@ -33,12 +33,12 @@
   font-family: inherit;
   outline: none;
 }
-.mp-input:focus { border-color: #c00; }
+.mp-input:focus { border-color: var(--primary); }
 .mp-btn {
   padding: 11px 28px;
-  background: #c00;
+  background: var(--primary);
   color: #fff;
-  border: 1.5px solid #c00;
+  border: 1.5px solid var(--primary);
   border-radius: 6px;
   font-size: 14px;
   font-weight: 700;
@@ -46,17 +46,17 @@
   font-family: inherit;
 }
 .mp-btn:hover { background: #a80000; border-color: #a80000; }
-.mp-btn.outline { background: #fff; color: #c00; }
-.mp-btn.outline:hover { background: #fff0f0; }
+.mp-btn.outline { background: #fff; color: var(--primary); }
+.mp-btn.outline:hover { background: var(--soft); }
 .mp-notice { font-size: 14px; padding: 10px 14px; border-radius: 6px; margin-bottom: 16px; }
 .mp-notice.ok { color: #2f9e44; background: #d3f9d8; }
-.mp-notice.err { color: #c00; background: #fff0f0; }
+.mp-notice.err { color: var(--primary); background: var(--soft); }
 .mp-sub-label { font-size: 13px; font-weight: 600; color: #333; margin-bottom: 8px; }
 .mp-empty { font-size: 14px; color: #aaa; }
 .mp-pill { display: inline-block; margin-left: 4px; padding: 2px 8px; border-radius: 20px; font-size: 11px; font-weight: 700; }
 .mp-pill.ok { background: #d3f9d8; color: #2f9e44; }
 .mp-pill.warn { background: #fff3cd; color: #856404; }
-.mp-cat { padding: 4px 12px; background: #c00; color: #fff; border-radius: 20px; font-size: 12px; font-weight: 600; }
+.mp-cat { padding: 4px 12px; background: var(--primary); color: #fff; border-radius: 20px; font-size: 12px; font-weight: 600; }
 .mp-row {
   display: flex;
   justify-content: space-between;
@@ -67,7 +67,7 @@
   text-decoration: none;
 }
 .mp-row:last-child { border-bottom: none; }
-.mp-row:hover .mp-row-title { color: #c00; }
+.mp-row:hover .mp-row-title { color: var(--primary); }
 .mp-row-title { font-size: 14px; font-weight: 600; color: #1a1a1a; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .mp-row-date { font-size: 12px; color: #aaa; flex-shrink: 0; }
 .mp-report {

@@ -4,15 +4,15 @@
   --text:   #1A1A1A;
   --muted:  #6B7280;
   --light:  #9CA3AF;
-  --border: #E5E4E0;
-  --bg:     #FAFAF8;
+  --border: #E6E6E6;
+  --bg:     #FFFFFF;
 }
 .pg-signup *, .pg-signup { box-sizing: border-box; margin: 0; padding: 0; min-width: 0; }
 .pg-signup { font-family: 'Noto Sans KR', 'Segoe UI', sans-serif; overflow-x: hidden; word-break: break-word; overflow-wrap: break-word; }
 .pg-signup .signup-page { display: flex; min-height: 100vh; }
 .pg-signup .signup-brand {
   flex: 1;
-  background: linear-gradient(160deg, #D42B2B 0%, #8A0000 100%);
+  background: #111111;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -79,10 +79,10 @@
   background: var(--bg);
   transition: all 0.2s;
 }
-.pg-signup .input-group input:focus { outline: none; border-color: var(--red); background: white; box-shadow: 0 0 0 3px rgba(212,43,43,0.08); }
+.pg-signup .input-group input:focus { outline: none; border-color: var(--primary); background: white; box-shadow: 0 0 0 3px rgba(0,0,0,0.08); }
 .pg-signup .btn-signup {
   padding: 12px;
-  background: var(--red);
+  background: var(--primary);
   color: white;
   border: none;
   border-radius: 8px;
@@ -94,9 +94,9 @@
   margin-top: 2px;
   letter-spacing: 0.2px;
 }
-.pg-signup .btn-signup:hover { background: var(--red-h); transform: translateY(-1px); box-shadow: 0 4px 14px rgba(212,43,43,0.3); }
+.pg-signup .btn-signup:hover { background: var(--primary-h); transform: translateY(-1px); box-shadow: 0 4px 14px rgba(0,0,0,0.3); }
 .pg-signup .signup-footer { display: flex; gap: 8px; justify-content: center; align-items: center; font-size: 13px; color: var(--muted); }
-.pg-signup .signup-footer a { color: var(--red); font-weight: 700; transition: opacity 0.2s; }
+.pg-signup .signup-footer a { color: var(--primary); font-weight: 700; transition: opacity 0.2s; }
 .pg-signup .signup-footer a:hover { opacity: 0.75; }
 @media (max-width: 768px) {
 .pg-signup .signup-page { flex-direction: column; }

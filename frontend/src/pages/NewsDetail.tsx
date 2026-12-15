@@ -188,7 +188,7 @@ function Comments({ newsId }: { newsId: number }) {
         </form>
       ) : (
         <p style={{ fontSize: 14, color: '#adb5bd', marginBottom: 16 }}>
-          <Link to="/login" style={{ color: '#c00', fontWeight: 600 }}>로그인</Link> 후 댓글을 작성할 수 있습니다.
+          <Link to="/login" style={{ color: '#111111', fontWeight: 700, textDecoration: 'underline' }}>로그인</Link> 후 댓글을 작성할 수 있습니다.
         </p>
       )}
       <div>
@@ -236,7 +236,7 @@ function ReportModal({ newsId, onClose }: { newsId: number; onClose: () => void 
         />
         <div style={{ display: 'flex', gap: 10, justifyContent: 'flex-end' }}>
           <button onClick={onClose} style={{ padding: '9px 20px', background: '#f1f3f5', border: 'none', borderRadius: 6, fontSize: 14, cursor: 'pointer', fontFamily: 'inherit' }}>취소</button>
-          <button onClick={submit} style={{ padding: '9px 20px', background: '#c00', color: 'white', border: 'none', borderRadius: 6, fontSize: 14, fontWeight: 700, cursor: 'pointer', fontFamily: 'inherit' }}>신고하기</button>
+          <button onClick={submit} style={{ padding: '9px 20px', background: '#111111', color: 'white', border: 'none', borderRadius: 6, fontSize: 14, fontWeight: 700, cursor: 'pointer', fontFamily: 'inherit' }}>신고하기</button>
         </div>
       </div>
     </div>

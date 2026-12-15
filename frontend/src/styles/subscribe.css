@@ -1,162 +1,89 @@
-.pg-subscribe {
-  --red:     #D42B2B;
-  --red-h:   #B82424;
-  --red-bg:  #FFF0F0;
-  --text:    #1A1A1A;
-  --muted:   #6B7280;
-  --light:   #9CA3AF;
-  --border:  #E5E4E0;
-  --bg:      #F4F3F0;
-  --surface: #FFFFFF;
-}
-.pg-subscribe *, .pg-subscribe { box-sizing: border-box; margin: 0; padding: 0; min-width: 0; }
-.pg-subscribe { font-family: 'Noto Sans KR', 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); overflow-x: hidden; word-break: break-word; overflow-wrap: break-word; }
-.pg-subscribe .subscribe-container {
-  max-width: 800px;
-  margin: 40px auto 60px;
-  padding: 0 24px;
-  text-align: center;
-}
-.pg-subscribe .subscribe-container h1 {
-  font-size: 26px;
-  font-weight: 900;
-  color: var(--text);
-  margin-bottom: 6px;
-  letter-spacing: -0.5px;
-}
-.pg-subscribe .sub-desc { font-size: 15px; color: var(--muted); margin-bottom: 28px; }
-.pg-subscribe .news-type-tabs {
-  display: flex;
-  gap: 8px;
-  justify-content: center;
-  margin-bottom: 20px;
-}
-.pg-subscribe .type-tab {
-  padding: 9px 36px;
-  border: 2px solid var(--border);
-  border-radius: 24px;
-  background: var(--surface);
-  color: var(--muted);
-  font-size: 15px;
-  font-weight: 700;
-  font-family: inherit;
-  cursor: pointer;
-  transition: all 0.18s;
-}
-.pg-subscribe .type-tab:hover { border-color: var(--red); color: var(--red); }
-.pg-subscribe .type-tab.active { background: var(--red); color: white; border-color: var(--red); }
-.pg-subscribe .category-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 28px; }
-.pg-subscribe .category-btn {
-  padding: 20px 12px;
-  background: var(--surface);
-  color: var(--muted);
-  border: 1.5px solid var(--border);
-  border-radius: 12px;
-  cursor: pointer;
-  font-size: 14px;
-  font-weight: 700;
-  font-family: inherit;
-  box-shadow: 0 1px 3px rgba(0,0,0,0.05), 0 4px 10px rgba(0,0,0,0.05);
-  transition: all 0.2s;
-}
-.pg-subscribe .category-btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 14px rgba(0,0,0,0.10);
-  border-color: var(--red);
-  color: var(--red);
-}
-.pg-subscribe .category-btn.subscribed {
-  background: var(--red-bg);
-  color: var(--red);
-  border-color: var(--red);
-  box-shadow: 0 2px 8px rgba(212,43,43,0.15);
-}
-.pg-subscribe .email-section-box {
-  background: var(--surface);
-  border-radius: 14px;
-  padding: 36px 32px;
-  box-shadow: 0 1px 4px rgba(0,0,0,0.05), 0 8px 24px rgba(0,0,0,0.08);
-  max-width: 500px;
-  margin: 0 auto;
-  text-align: left;
-  border-top: 3px solid var(--red);
-}
-.pg-subscribe .email-section-box .sub-desc { font-size: 14px; color: var(--muted); margin-bottom: 20px; font-weight: 500; }
-.pg-subscribe .email-form { display: flex; gap: 10px; margin-bottom: 12px; }
-.pg-subscribe .email-form input {
-  flex: 1;
-  padding: 11px 16px;
-  border: 1.5px solid var(--border);
-  border-radius: 8px;
-  font-size: 14px;
-  font-family: inherit;
-  background: #FAFAF8;
-  transition: border-color 0.2s, box-shadow 0.2s;
-  color: var(--text);
-}
-.pg-subscribe .email-form input:focus { outline: none; border-color: var(--red); background: white; box-shadow: 0 0 0 3px rgba(212,43,43,0.08); }
-.pg-subscribe .btn-subscribe {
-  padding: 11px 22px;
-  background: var(--red);
-  color: white;
-  border: none;
-  border-radius: 8px;
-  cursor: pointer;
-  font-size: 14px;
-  font-weight: 700;
-  font-family: inherit;
-  letter-spacing: 0.2px;
-  transition: all 0.2s;
-  white-space: nowrap;
-}
-.pg-subscribe .btn-subscribe:hover { background: var(--red-h); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(212,43,43,0.25); }
-.pg-subscribe .message { padding: 12px 16px; border-radius: 8px; font-size: 14px; font-weight: 500; margin-bottom: 20px; }
-.pg-subscribe .message.success { background: #ECFDF5; color: #059669; border: 1px solid #A7F3D0; }
-.pg-subscribe .message.error { background: #FEF2F2; color: #DC2626; border: 1px solid #FECACA; }
-.pg-subscribe .btn-unsubscribe {
-  padding: 9px 18px;
-  background: var(--surface);
-  color: #ef4444;
-  border: 1.5px solid #fca5a5;
-  border-radius: 8px;
-  cursor: pointer;
-  font-size: 14px;
-  font-weight: 600;
-  font-family: inherit;
-  transition: all 0.2s;
-}
-.pg-subscribe .btn-unsubscribe:hover { background: #FEF2F2; border-color: #f87171; }
-.pg-subscribe .login-required { font-size: 14px; color: var(--light); margin: 24px 0; }
-.pg-subscribe .login-required a { color: var(--red); font-weight: 700; }
-.pg-subscribe .helper-link {
-  display: inline-block;
-  margin-top: 24px;
-  font-size: 13px;
-  color: var(--light);
-  transition: color 0.2s;
-}
-.pg-subscribe .helper-link:hover { color: var(--red); }
-@media (max-width: 600px) {
-.pg-subscribe .subscribe-container { padding: 0 14px; margin: 24px auto 40px; }
-.pg-subscribe .subscribe-container h1 { font-size: 20px; }
-.pg-subscribe .category-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
-.pg-subscribe .category-btn { padding: 16px 8px; font-size: 13px; }
-.pg-subscribe .email-section-box { padding: 24px 18px; }
-.pg-subscribe .email-form { flex-direction: column; }
-.pg-subscribe .btn-subscribe { width: 100%; padding: 12px; }
-.pg-subscribe .news-type-tabs { gap: 6px; }
-.pg-subscribe .type-tab { padding: 8px 20px; font-size: 14px; }
+/* 구독 화면 (UIbowl: 미래에셋 M-STOCK 소개·이용 순서 · AI 픽 관심사 체크 · 점신/런드리고 요금·결제 정보) */
+.pg-subscribe { max-width: 1120px; margin: 0 auto; padding: 0 24px 64px; color: var(--text); }
+.pg-subscribe .message { padding: 12px 16px; border-radius: 8px; font-size: 14px; font-weight: 500; }
+.pg-subscribe .message.success { background: #ECFDF5; color: #047857; border: 1px solid #A7F3D0; }
+.pg-subscribe .message.error { background: #FEF2F2; color: #B91C1C; border: 1px solid #FECACA; }
 
-}
-@media (max-width: 380px) {
-.pg-subscribe .category-grid { grid-template-columns: 1fr; }
+.sb-intro { padding: 40px 0 8px; }
+.sb-eyebrow { font-size: 13px; font-weight: 700; color: var(--red-h); margin-bottom: 8px; }
+.sb-intro h1 { font-size: 34px; font-weight: 900; line-height: 1.3; letter-spacing: -0.8px; word-break: keep-all; }
+.sb-lead { margin-top: 12px; font-size: 15px; color: #4B5160; word-break: keep-all; }
 
-}
-@media (max-width: 600px) {
-.pg-subscribe .sub-info-wrap { padding: 0 14px !important; margin-bottom: 32px !important; }
-.pg-subscribe .sub-benefits-grid { grid-template-columns: 1fr !important; }
-.pg-subscribe .sub-benefit-card { padding: 16px !important; gap: 10px !important; }
+.sb-layout { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; margin-top: 24px; }
+.sb-main { flex: 999 1 600px; min-width: 0; display: flex; flex-direction: column; gap: 20px; }
+.sb-side { flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 16px; position: sticky; top: 140px; }
+@media (max-width: 960px) { .sb-side { position: static; } }
 
-}
+.sb-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 24px; }
+.sb-card-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.sb-h2 { font-size: 18px; font-weight: 900; display: flex; align-items: center; gap: 8px; }
+.sb-h3 { font-size: 16px; font-weight: 900; margin-bottom: 10px; }
+.sb-no { color: var(--red); }
+.sb-sub { margin: 6px 0 16px; font-size: 13px; color: var(--muted); }
+.sb-hint { margin-top: 8px; font-size: 12px; color: var(--muted); line-height: 1.6; }
+.sb-label { display: block; font-size: 13px; color: var(--muted); margin: 14px 0 6px; }
 
+.sb-seg { display: inline-flex; background: var(--soft); border-radius: 999px; padding: 4px; }
+.sb-seg button { border: 0; background: transparent; color: var(--muted); font: inherit; font-size: 13px; font-weight: 500; padding: 7px 16px; border-radius: 999px; min-height: 34px; cursor: pointer; }
+.sb-seg button.on { background: var(--primary); color: #fff; font-weight: 700; }
 
+.sb-cats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.sb-cat { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 14px; border: 1px solid var(--border); border-radius: 10px; background: #fff; font: inherit; font-size: 15px; font-weight: 500; color: var(--text); cursor: pointer; text-align: left; transition: border-color .15s, background .15s; }
+.sb-cat:hover { border-color: #BDBDBD; }
+.sb-cat.on { border-color: var(--primary); background: var(--soft); font-weight: 700; }
+.sb-cat.skeleton { border: 0; }
+.sb-box { width: 18px; height: 18px; flex: none; border-radius: 4px; border: 1px solid #BDBDBD; background: #fff; color: #fff; display: inline-flex; align-items: center; justify-content: center; }
+.sb-cat.on .sb-box { background: var(--primary); border-color: var(--primary); }
+@media (max-width: 480px) { .sb-cats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+.sb-toast { margin-top: 14px; display: flex; align-items: center; gap: 8px; background: #EEF7F0; color: #1E6B35; border-radius: 8px; padding: 10px 14px; font-size: 13px; font-weight: 500; }
+.sb-toast.off { background: var(--soft); color: var(--muted); }
+
+.sb-input, .sb-email-row input { width: 100%; border: 1px solid #D4D4D4; border-radius: 8px; padding: 13px 14px; font: inherit; font-size: 15px; background: #fff; }
+.sb-input:focus, .sb-email-row input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(0,0,0,0.06); }
+.sb-email-row { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: end; }
+.sb-email-row .sb-label { grid-column: 1 / -1; margin-bottom: 0; }
+.sb-status { margin-top: 12px; display: flex; align-items: center; flex-wrap: wrap; gap: 6px; font-size: 14px; }
+.sb-pill { font-size: 12px; padding: 2px 8px; border-radius: 10px; display: inline-flex; align-items: center; gap: 4px; }
+.sb-pill.ok { background: #DCFCE7; color: #166534; }
+.sb-pill.warn { background: #FEF3C7; color: #92400E; }
+
+.sb-btn { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 50px; margin-top: 14px; border: 0; border-radius: 10px; background: var(--primary); color: #fff; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
+.sb-btn:hover:not(:disabled) { background: var(--primary-h); }
+.sb-btn:disabled { background: #E6E6E6; color: #6B7280; cursor: not-allowed; }
+.sb-btn-line { min-height: 48px; padding: 0 16px; border: 1px solid var(--primary); border-radius: 8px; background: #fff; color: var(--primary); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+.sb-btn-text { margin-top: 14px; border: 0; background: none; color: var(--muted); font: inherit; font-size: 13px; text-decoration: underline; cursor: pointer; padding: 6px 0; }
+.sb-link { color: var(--text); font-weight: 700; text-decoration: underline; }
+
+.sb-login { text-align: center; display: flex; flex-direction: column; align-items: center; padding: 40px 24px; }
+.sb-login svg { color: #9CA3AF; margin-bottom: 12px; }
+.sb-login .sb-btn { max-width: 280px; }
+
+.sb-steps { list-style: none; margin-top: 16px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.sb-steps li { background: var(--soft); border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 4px; }
+.sb-steps strong { margin-top: 6px; font-size: 14px; }
+.sb-steps span { font-size: 12px; color: var(--muted); line-height: 1.5; word-break: keep-all; }
+.sb-step-no { width: 26px; height: 26px; border-radius: 50%; background: var(--primary); color: #fff; font-size: 13px; display: inline-flex; align-items: center; justify-content: center; }
+@media (max-width: 640px) { .sb-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+.sb-benefits { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.sb-benefit { border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; display: flex; flex-direction: column; gap: 4px; }
+.sb-benefit span { font-size: 12px; font-weight: 700; color: var(--red-h); }
+.sb-benefit strong { font-size: 15px; }
+
+.sb-price { background: var(--primary); color: #fff; border-radius: 12px; padding: 24px; }
+.sb-price-label { font-size: 13px; color: #C9CBD1; }
+.sb-price-num { display: block; margin-top: 6px; font-size: 30px; font-weight: 900; }
+.sb-price-num small { font-size: 14px; font-weight: 500; color: #C9CBD1; }
+.sb-chips { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px; }
+.sb-chips span { background: #2A2A2A; border-radius: 999px; padding: 5px 10px; font-size: 12px; }
+
+.sb-bill { padding: 20px; font-size: 14px; }
+.sb-line { display: flex; justify-content: space-between; padding: 6px 0; }
+.sb-line span { color: var(--muted); }
+.sb-total { display: flex; justify-content: space-between; gap: 8px; margin-top: 8px; padding-top: 14px; border-top: 1px solid var(--border); font-size: 16px; }
+.sb-agree { display: flex; gap: 8px; align-items: flex-start; margin-top: 14px; font-size: 13px; color: #4B5160; cursor: pointer; }
+.sb-agree input { margin-top: 2px; width: 16px; height: 16px; accent-color: var(--primary); }
+
+/* 이용 순서 · 혜택은 결제 영역 아래에 (휴대폰에서 구독 버튼이 먼저 보이게) */
+.sb-more { margin-top: 20px; display: flex; flex-direction: column; gap: 20px; }

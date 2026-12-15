@@ -1,6 +1,6 @@
 .pg-about .about-hero {
       background: #fff;
-      border-top: 4px solid #c00;
+      border-top: 1px solid var(--border);
       border-bottom: 2px solid #1a1a1a;
       padding: 52px 24px 44px;
       text-align: center;
@@ -13,7 +13,7 @@
       font-size: 11px;
       font-weight: 700;
       letter-spacing: 3px;
-      color: #c00;
+      color: var(--primary);
       text-transform: uppercase;
       margin-bottom: 14px;
     }
@@ -57,9 +57,9 @@
       border: 1px solid #e0e0e0;
     }
 .pg-about .about-hero-tags span.hl {
-      color: #c00;
-      background: #fff5f5;
-      border-color: #ffd0d0;
+      color: var(--primary);
+      background: var(--soft);
+      border-color: var(--border);
     }
 .pg-about .about-wrap {
       max-width: 860px;
@@ -72,7 +72,7 @@
 .pg-about .about-section-title {
       font-size: 13px;
       font-weight: 800;
-      color: #c00;
+      color: var(--primary);
       letter-spacing: 1.5px;
       text-transform: uppercase;
       margin-bottom: 10px;
@@ -105,7 +105,7 @@
       gap: 16px;
       align-items: flex-start;
     }
-.pg-about .feature-card:hover { border-color: #c00; }
+.pg-about .feature-card:hover { border-color: var(--primary); }
 .pg-about .feature-card.full-width {
       grid-column: 1 / -1;
     }
@@ -203,7 +203,7 @@
       border-radius: 20px;
       border: 1.5px solid #e0e0e0;
     }
-.pg-about .tech-tag.red { background: #fff0f0; color: #c00; border-color: #ffd0d0; }
+.pg-about .tech-tag.red { background: var(--soft); color: var(--primary); border-color: var(--border); }
 .pg-about .cta-box {
       background: #1a1a1a;
       border-radius: 4px;
@@ -211,7 +211,7 @@
       text-align: center;
       color: white;
       margin-top: 56px;
-      border-top: 4px solid #c00;
+      border-top: 1px solid var(--border);
     }
 .pg-about .cta-box h2 {
       font-size: 22px;
@@ -260,12 +260,12 @@
       border-radius: 12px;
       padding: 24px 20px;
       box-shadow: 0 2px 10px rgba(0,0,0,0.06);
-      border-top: 3px solid #c00;
+      border-top: 1px solid var(--border);
     }
 .pg-about .pipeline-step-num {
       font-size: 10px;
       font-weight: 800;
-      color: #c00;
+      color: var(--primary);
       letter-spacing: 1px;
       margin-bottom: 8px;
       text-transform: uppercase;
@@ -337,7 +337,7 @@
       padding: 2px 7px;
       border-radius: 4px;
       font-size: 12px;
-      color: #c00;
+      color: var(--primary);
     }
 .pg-about .db-grid {
       display: grid;
@@ -352,7 +352,7 @@
       box-shadow: 0 2px 8px rgba(0,0,0,0.06);
       border-left: 3px solid #e0e0e0;
     }
-.pg-about .db-table-card.core { border-left-color: #c00; }
+.pg-about .db-table-card.core { border-left-color: var(--primary); }
 .pg-about .db-table-name {
       font-size: 12px;
       font-weight: 800;

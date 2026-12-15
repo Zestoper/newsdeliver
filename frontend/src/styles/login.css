@@ -4,15 +4,15 @@
   --text:   #1A1A1A;
   --muted:  #6B7280;
   --light:  #9CA3AF;
-  --border: #E5E4E0;
-  --bg:     #FAFAF8;
+  --border: #E6E6E6;
+  --bg:     #FFFFFF;
 }
 .pg-login *, .pg-login { box-sizing: border-box; margin: 0; padding: 0; min-width: 0; }
 .pg-login { font-family: 'Noto Sans KR', 'Segoe UI', sans-serif; overflow-x: hidden; word-break: break-word; overflow-wrap: break-word; }
 .pg-login .login-page { display: flex; min-height: 100vh; }
 .pg-login .login-brand {
   flex: 1;
-  background: linear-gradient(160deg, #D42B2B 0%, #8A0000 100%);
+  background: #111111;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -90,10 +90,10 @@
   background: var(--bg);
   transition: all 0.2s;
 }
-.pg-login .input-group input:focus { outline: none; border-color: var(--red); background: white; box-shadow: 0 0 0 3px rgba(212,43,43,0.08); }
+.pg-login .input-group input:focus { outline: none; border-color: var(--primary); background: white; box-shadow: 0 0 0 3px rgba(0,0,0,0.08); }
 .pg-login .btn-login {
   padding: 12px;
-  background: var(--red);
+  background: var(--primary);
   color: white;
   border: none;
   border-radius: 8px;
@@ -105,7 +105,7 @@
   margin-top: 4px;
   letter-spacing: 0.2px;
 }
-.pg-login .btn-login:hover { background: var(--red-h); transform: translateY(-1px); box-shadow: 0 4px 14px rgba(212,43,43,0.3); }
+.pg-login .btn-login:hover { background: var(--primary-h); transform: translateY(-1px); box-shadow: 0 4px 14px rgba(0,0,0,0.3); }
 .pg-login .login-divider { text-align: center; position: relative; margin-bottom: 12px; }
 .pg-login .login-divider::before { content: ''; position: absolute; top: 50%; left: 0; right: 0; height: 1px; background: var(--border); }
 .pg-login .login-divider span { background: white; padding: 0 14px; font-size: 12px; color: var(--light); position: relative; }
@@ -124,8 +124,8 @@
   transition: all 0.2s;
 }
 .pg-login .signup-btn:hover { transform: translateY(-1px); opacity: 0.88; }
-.pg-login .user-btn { background: #1F2937; color: white; }
-.pg-login .press-btn { background: #1D4ED8; color: white; }
+.pg-login .user-btn { background: #111111; color: white; }
+.pg-login .press-btn { background: #fff; color: #111111; box-shadow: inset 0 0 0 1.5px #111111; }
 .pg-login .social-login { display: flex; flex-direction: column; gap: 7px; margin-bottom: 12px; }
 .pg-login .social-btn {
   display: flex;
@@ -159,7 +159,7 @@
 }
 .pg-login .back-home { text-align: center; }
 .pg-login .back-home a { font-size: 13px; color: var(--light); transition: color 0.2s; }
-.pg-login .back-home a:hover { color: var(--red); }
+.pg-login .back-home a:hover { color: var(--primary); }
 @media (max-width: 768px) {
 .pg-login .login-page { flex-direction: column; }
 .pg-login .login-brand { padding: 36px 24px; flex: none; }
@@ -181,17 +181,17 @@
 /* 아이디 찾기 · 비밀번호 찾기 */
 .pg-login .find-links { display: flex; justify-content: center; gap: 10px; margin: -4px 0 14px; font-size: 13px; color: var(--light); }
 .pg-login .find-links a { color: var(--muted); text-decoration: none; }
-.pg-login .find-links a:hover { color: var(--red); text-decoration: underline; }
+.pg-login .find-links a:hover { color: var(--primary); text-decoration: underline; }
 .pg-login .find-tabs { display: flex; gap: 6px; margin-bottom: 16px; padding: 4px; background: var(--bg); border: 1px solid var(--border); border-radius: 10px; }
 .pg-login .find-tabs button {
   flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
   padding: 9px; border: none; border-radius: 7px; background: transparent;
   font-family: inherit; font-size: 14px; font-weight: 700; color: var(--muted); cursor: pointer; transition: all 0.2s;
 }
-.pg-login .find-tabs button.active { background: white; color: var(--red); box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+.pg-login .find-tabs button.active { background: white; color: var(--primary); box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
 .pg-login .find-note { font-size: 12px; color: var(--light); line-height: 1.6; text-align: center; margin-top: 4px; }
 .pg-login .find-warn { font-size: 12px; color: #DC2626; }
-.pg-login .find-sent { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; padding: 18px 4px 22px; color: var(--red); }
+.pg-login .find-sent { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; padding: 18px 4px 22px; color: var(--primary); }
 .pg-login .find-sent p { color: var(--text); font-size: 14px; line-height: 1.7; }
 .pg-login .find-sent .find-sub { color: var(--muted); font-size: 13px; }
 .pg-login .find-btn { display: block; width: 100%; text-align: center; text-decoration: none; margin-top: 6px; }
