@@ -7,7 +7,10 @@
 '국제' 기사와 해외 뉴스(is_global=1)는 건드리지 않는다.
 """
 import argparse
+import csv
 from collections import Counter
+from datetime import datetime
+from pathlib import Path
 
 from sqlalchemy import bindparam, text
 
@@ -19,8 +22,19 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--days", type=int, default=30)
     ap.add_argument("--apply", action="store_true")
+    ap.add_argument("--restore", help="--apply 때 만든 백업 CSV로 분류를 되돌린다")
     ap.add_argument("--samples", type=int, default=3, help="이동 방향마다 보여 줄 예시 제목 수")
     args = ap.parse_args()
+
+    if args.restore:
+        with open(args.restore, newline="", encoding="utf-8") as f, engine.connect() as conn:
+            rows = list(csv.DictReader(f))
+            for r in rows:
+                conn.execute(text("UPDATE news SET category_id = :cid WHERE id = :id"),
+                             {"cid": int(r["old_category_id"]), "id": int(r["id"])})
+            conn.commit()
+        print(f"{len(rows)}건을 원래 분류로 되돌렸어요.")
+        return
 
     with engine.connect() as conn:
         cats = {r.name: r.id for r in conn.execute(text("SELECT id, name FROM categories"))}
@@ -33,6 +47,7 @@ def main() -> None:
         """), {"days": args.days}).fetchall()
 
         moves: dict[int, list[int]] = {}
+        backup: list[tuple[int, int]] = []
         flow = Counter()
         examples: dict[tuple[str, str], list[str]] = {}
         for r in rows:
@@ -42,6 +57,7 @@ def main() -> None:
             new = classify(r.title, r.content, cur)
             if new != cur and new in cats:
                 moves.setdefault(cats[new], []).append(r.id)
+                backup.append((r.id, r.category_id))
                 flow[(cur, new)] += 1
                 ex = examples.setdefault((cur, new), [])
                 if len(ex) < args.samples:
@@ -54,6 +70,12 @@ def main() -> None:
                 print(f"      · {t}")
 
         if args.apply and moves:
+            path = Path(__file__).with_name(f"reclassify_backup_{datetime.now():%Y%m%d_%H%M%S}.csv")
+            with open(path, "w", newline="", encoding="utf-8") as f:
+                w = csv.writer(f)
+                w.writerow(["id", "old_category_id"])
+                w.writerows(backup)
+            print(f"되돌릴 때 쓸 백업: {path}")
             for cid, ids in moves.items():
                 conn.execute(text("UPDATE news SET category_id = :cid WHERE id IN :ids")
                              .bindparams(bindparam("ids", expanding=True)), {"cid": cid, "ids": ids})
