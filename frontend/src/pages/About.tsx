@@ -38,7 +38,7 @@ export default function About() {
     <div className="feature-grid">
       <div className="feature-card full-width">
         <div className="feature-icon">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c00" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="4" y="7" width="16" height="10" rx="2" /><path d="M8 7V5M12 7V5M16 7V5" /><path d="M8 17v2M12 17v2M16 17v2" /><circle cx="9" cy="12" r="1.2" fill="#c00" stroke="none" /><circle cx="15" cy="12" r="1.2" fill="#c00" stroke="none" /></svg>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111111" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="4" y="7" width="16" height="10" rx="2" /><path d="M8 7V5M12 7V5M16 7V5" /><path d="M8 17v2M12 17v2M16 17v2" /><circle cx="9" cy="12" r="1.2" fill="#c00" stroke="none" /><circle cx="15" cy="12" r="1.2" fill="#c00" stroke="none" /></svg>
         </div>
         <div className="feature-card-body">
           <h3>AI 뉴스 요약</h3>
@@ -47,7 +47,7 @@ export default function About() {
       </div>
       <div className="feature-card">
         <div className="feature-icon">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c00" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="4" width="20" height="16" rx="2" /><polyline points="2,4 12,13 22,4" /></svg>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111111" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="4" width="20" height="16" rx="2" /><polyline points="2,4 12,13 22,4" /></svg>
         </div>
         <div className="feature-card-body">
           <h3>맞춤 이메일 뉴스레터</h3>
@@ -56,7 +56,7 @@ export default function About() {
       </div>
       <div className="feature-card">
         <div className="feature-icon">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c00" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="9" /><polyline points="12,6 12,12 16,14" /></svg>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111111" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="9" /><polyline points="12,6 12,12 16,14" /></svg>
         </div>
         <div className="feature-card-body">
           <h3>실시간 자동 수집</h3>
@@ -65,7 +65,7 @@ export default function About() {
       </div>
       <div className="feature-card">
         <div className="feature-icon">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c00" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z" /></svg>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111111" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z" /></svg>
         </div>
         <div className="feature-card-body">
           <h3>실시간 채팅 문의</h3>
@@ -74,7 +74,7 @@ export default function About() {
       </div>
       <div className="feature-card">
         <div className="feature-icon">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c00" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z" /></svg>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111111" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z" /></svg>
         </div>
         <div className="feature-card-body">
           <h3>북마크 & 댓글</h3>
@@ -83,7 +83,7 @@ export default function About() {
       </div>
       <div className="feature-card">
         <div className="feature-icon">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c00" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7" /><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z" /></svg>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111111" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7" /><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z" /></svg>
         </div>
         <div className="feature-card-body">
           <h3>언론사 기사 작성</h3>

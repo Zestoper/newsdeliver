@@ -233,7 +233,7 @@ export default function Home() {
           <p style={{ fontSize: 14, color: '#555', lineHeight: 1.7, marginBottom: 28 }}>로그인 후 서비스를 이용하실 수 있습니다.</p>
           <div style={{ display: 'flex', gap: 10, justifyContent: 'center' }}>
             <button onClick={closeModal} style={{ ...modalBtn, background: '#e9ecef', color: '#333' }}>취소</button>
-            <Link to="/login" style={{ ...modalBtn, background: '#D42B2B', color: '#fff' }}>로그인</Link>
+            <Link to="/login" style={{ ...modalBtn, background: '#111111', color: '#fff' }}>로그인</Link>
           </div>
         </Modal>
       )}
@@ -245,7 +245,7 @@ export default function Home() {
           </p>
           <div style={{ display: 'flex', gap: 10, justifyContent: 'center' }}>
             <button onClick={closeModal} style={{ ...modalBtn, background: '#e9ecef', color: '#333' }}>닫기</button>
-            <a href={backendSso('/press/news')} style={{ ...modalBtn, background: '#D42B2B', color: '#fff' }}>글쓰기 시작하기</a>
+            <a href={backendSso('/press/news')} style={{ ...modalBtn, background: '#111111', color: '#fff' }}>글쓰기 시작하기</a>
           </div>
         </Modal>
       )}

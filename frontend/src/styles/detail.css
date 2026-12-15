@@ -5,8 +5,8 @@
   --text:    #1A1A1A;
   --muted:   #6B7280;
   --light:   #9CA3AF;
-  --border:  #E5E4E0;
-  --bg:      #F4F3F0;
+  --border:  #E6E6E6;
+  --bg:      #FFFFFF;
   --surface: #FFFFFF;
 }
 .pg-detail *, .pg-detail { box-sizing: border-box; margin: 0; padding: 0; min-width: 0; }
@@ -32,13 +32,13 @@
 .pg-detail .detail-logo {
   font-size: 17px;
   font-weight: 900;
-  color: var(--red);
+  color: var(--primary);
   text-decoration: none;
   letter-spacing: -0.5px;
   flex-shrink: 0;
   white-space: nowrap;
 }
-.pg-detail .detail-logo:hover { color: var(--red-h); }
+.pg-detail .detail-logo:hover { color: var(--primary-h); }
 .pg-detail .detail-nav {
   display: flex;
   gap: 6px;
@@ -58,16 +58,16 @@
   padding: 6px 16px;
   font-size: 13px;
   font-weight: 700;
-  color: var(--red);
+  color: var(--primary);
   background: white;
-  border: 1.5px solid var(--red);
+  border: 1.5px solid var(--primary);
   border-radius: 6px;
   cursor: pointer;
   font-family: inherit;
   flex-shrink: 0;
   transition: background 0.15s;
 }
-.pg-detail .detail-back-btn:hover { background: var(--red-bg); }
+.pg-detail .detail-back-btn:hover { background: var(--soft); }
 @media (max-width: 520px) {
 .pg-detail .detail-nav { display: none; }
 .pg-detail .detail-logo { font-size: 15px; }
@@ -79,13 +79,13 @@
   border-radius: 16px;
   padding: 48px 52px;
   box-shadow: 0 1px 4px rgba(0,0,0,0.05), 0 8px 28px rgba(0,0,0,0.08);
-  border-top: 4px solid var(--red);
+  border-top: 1px solid var(--border);
 }
 .pg-detail .detail-source {
   display: inline-block;
   font-size: 11px;
   color: white;
-  background: var(--red);
+  background: var(--primary);
   padding: 3px 11px;
   border-radius: 4px;
   margin-bottom: 16px;
@@ -103,7 +103,7 @@
 .pg-detail .detail-date { font-size: 13px; color: var(--light); margin-bottom: 16px; }
 .pg-detail .detail-source-link { font-size: 12px; color: var(--light); margin-bottom: 20px; word-break: break-all; }
 .pg-detail .detail-source-link a { color: var(--muted); transition: color 0.15s; }
-.pg-detail .detail-source-link a:hover { color: var(--red); }
+.pg-detail .detail-source-link a:hover { color: var(--primary); }
 .pg-detail .detail-meta { display: flex; gap: 14px; margin-bottom: 20px; }
 .pg-detail .meta-item { font-size: 13px; color: var(--light); font-weight: 600; }
 .pg-detail .detail-divider { border: none; border-top: 1px solid var(--border); margin-bottom: 28px; }
@@ -134,7 +134,7 @@
   align-items: center;
   gap: 6px;
   padding: 11px 34px;
-  background: linear-gradient(135deg, var(--red), #E84545);
+  background: var(--primary);
   color: white;
   border: none;
   border-radius: 100px;
@@ -142,13 +142,13 @@
   font-weight: 700;
   font-family: inherit;
   cursor: pointer;
-  box-shadow: 0 4px 16px rgba(212,43,43,0.35);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.35);
   transition: all 0.2s;
 }
 .pg-detail .btn-read-more:hover {
-  background: linear-gradient(135deg, var(--red-h), var(--red));
+  background: var(--primary-h);
   transform: translateY(-1px);
-  box-shadow: 0 6px 20px rgba(212,43,43,0.45);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.45);
 }
 .pg-detail .btn-read-more::after {
   content: '';
@@ -185,7 +185,7 @@
 .pg-detail .btn-like.liked { background: #fff0f6; color: #e64980; border-color: #faa2c1; }
 .pg-detail .btn-subscribe {
   padding: 8px 20px;
-  background: var(--red);
+  background: var(--primary);
   color: white;
   border: none;
   border-radius: 100px;
@@ -195,7 +195,7 @@
   font-family: inherit;
   transition: all 0.2s;
 }
-.pg-detail .btn-subscribe:hover { background: var(--red-h); transform: translateY(-1px); }
+.pg-detail .btn-subscribe:hover { background: var(--primary-h); transform: translateY(-1px); }
 .pg-detail .btn-subscribe.subscribed { background: var(--surface); color: #2f9e44; border: 1.5px solid #8ce99a; }
 .pg-detail .btn-subscribe.subscribed:hover { background: #ebfbee; }
 .pg-detail .btn-bookmark {
@@ -240,7 +240,7 @@
   display: inline-flex;
   align-items: center;
 }
-.pg-detail .btn-delete:hover { background: #fff5f5; }
+.pg-detail .btn-delete:hover { background: var(--soft); }
 .pg-detail .related-box {
   background: var(--surface);
   border-radius: 14px;
@@ -255,7 +255,7 @@
   color: var(--text);
   padding-bottom: 12px;
   padding-left: 10px;
-  border-left: 3px solid var(--red);
+  border-left: 0;
   border-bottom: 1px solid var(--border);
 }
 .pg-detail .related-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
@@ -275,8 +275,8 @@
   display: inline-block;
   font-size: 10px;
   font-weight: 800;
-  color: var(--red);
-  background: var(--red-bg);
+  color: var(--primary);
+  background: var(--soft);
   padding: 2px 6px;
   border-radius: 3px;
   margin-bottom: 4px;
@@ -330,7 +330,7 @@
   color: var(--text);
   padding-bottom: 12px;
   padding-left: 10px;
-  border-left: 3px solid var(--red);
+  border-left: 0;
   border-bottom: 1px solid var(--border);
 }
 .pg-detail .comment-form { display: flex; gap: 10px; margin-bottom: 24px; }
@@ -347,10 +347,10 @@
   color: var(--text);
   background: #FAFAF8;
 }
-.pg-detail .comment-form textarea:focus { outline: none; border-color: var(--red); background: white; }
+.pg-detail .comment-form textarea:focus { outline: none; border-color: var(--primary); background: white; }
 .pg-detail .btn-comment {
   padding: 0 20px;
-  background: var(--red);
+  background: var(--primary);
   color: white;
   border: none;
   border-radius: 10px;
@@ -361,7 +361,7 @@
   transition: background 0.2s;
   white-space: nowrap;
 }
-.pg-detail .btn-comment:hover { background: var(--red-h); }
+.pg-detail .btn-comment:hover { background: var(--primary-h); }
 .pg-detail .comment-item { padding: 16px 0; border-bottom: 1px solid #F5F4F0; }
 .pg-detail .comment-item:last-child { border-bottom: none; }
 .pg-detail .comment-header { display: flex; justify-content: space-between; margin-bottom: 6px; }

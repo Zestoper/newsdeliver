@@ -41,7 +41,7 @@
       line-height: 1.7;
     }
 .pg-contact .contact-card a {
-      color: #c00;
+      color: var(--primary);
       font-weight: 600;
       text-decoration: none;
     }
@@ -82,7 +82,7 @@
   line-height: 1.4;
 }
 .pg-contact .cat-btn span { font-size: 12px; font-weight: 700; color: #1a1a1a; display: block; margin-top: 4px; }
-.pg-contact .cat-btn:hover { background: #fff5f5; border-color: #c00; }
+.pg-contact .cat-btn:hover { background: var(--soft); border-color: var(--primary); }
 
 
 /* ── 채팅 열기 버튼 ── */
@@ -95,7 +95,7 @@
   width: 100%;
   margin-top: 16px;
   padding: 10px 20px;
-  background: #c00;
+  background: var(--primary);
   color: #fff;
   border: none;
   border-radius: 8px;
@@ -144,7 +144,7 @@
   justify-content: space-between;
   flex-shrink: 0;
   padding: 16px 20px;
-  background: #c00;
+  background: var(--primary);
 }
 .pg-contact .chat-modal-title { color: #fff; font-size: 15px; font-weight: 800; }
 .pg-contact .chat-modal-sub { color: rgba(255, 255, 255, 0.8); font-size: 11px; margin-top: 2px; }
@@ -177,7 +177,7 @@
 .pg-contact .chat-primary {
   width: 100%;
   padding: 10px;
-  background: #c00;
+  background: var(--primary);
   color: #fff;
   border: none;
   border-radius: 8px;
@@ -199,10 +199,10 @@
   font-family: inherit;
   transition: border-color 0.15s;
 }
-.pg-contact .chat-room:hover { border-color: #c00; }
+.pg-contact .chat-room:hover { border-color: var(--primary); }
 .pg-contact .chat-room-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
 .pg-contact .chat-room-cat { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; color: #1a1a1a; }
-.pg-contact .chat-room-unread { background: #c00; color: #fff; font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 20px; }
+.pg-contact .chat-room-unread { background: var(--primary); color: #fff; font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 20px; }
 .pg-contact .chat-room-time { font-size: 10px; color: #bbb; }
 .pg-contact .chat-room-last { font-size: 12px; color: #888; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .pg-contact .chat-messages {
@@ -223,7 +223,7 @@
   white-space: pre-wrap;
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
 }
-.pg-contact .chat-msg.mine .chat-bubble { background: #c00; color: #fff; border-radius: 16px 16px 4px 16px; }
+.pg-contact .chat-msg.mine .chat-bubble { background: var(--primary); color: #fff; border-radius: 16px 16px 4px 16px; }
 .pg-contact .chat-msg.theirs .chat-bubble { background: #fff; color: #1a1a1a; border-radius: 16px 16px 16px 4px; }
 .pg-contact .chat-media { max-width: 220px; max-height: 200px; border-radius: 10px; }
 .pg-contact .chat-meta { display: flex; gap: 6px; margin-top: 3px; font-size: 10px; color: #aaa; }
@@ -246,10 +246,10 @@
   outline: none;
   font-family: inherit;
 }
-.pg-contact .chat-input:focus { border-color: #c00; }
+.pg-contact .chat-input:focus { border-color: var(--primary); }
 .pg-contact .chat-send {
   padding: 10px 18px;
-  background: #c00;
+  background: var(--primary);
   color: #fff;
   border: none;
   border-radius: 24px;

@@ -122,7 +122,7 @@ export default function MyPage() {
                     : <span className="mp-pill warn">인증 필요</span>}
                 </p>
               ) : (
-                <p className="mp-empty">구독 중이 아닙니다. <Link to="/subscribe" style={{ color: '#c00' }}>구독하기</Link></p>
+                <p className="mp-empty">구독 중이 아닙니다. <Link to="/subscribe" style={{ color: '#111111', fontWeight: 700, textDecoration: 'underline' }}>구독하기</Link></p>
               )}
             </div>
             <div>
@@ -132,7 +132,7 @@ export default function MyPage() {
                   {data.categories.map((c, i) => <span key={`${c}-${i}`} className="mp-cat">{c}</span>)}
                 </div>
               ) : data ? (
-                <p className="mp-empty">구독한 카테고리가 없습니다. <Link to="/subscribe" style={{ color: '#c00' }}>구독하기</Link></p>
+                <p className="mp-empty">구독한 카테고리가 없습니다. <Link to="/subscribe" style={{ color: '#111111', fontWeight: 700, textDecoration: 'underline' }}>구독하기</Link></p>
               ) : null}
             </div>
           </Card>

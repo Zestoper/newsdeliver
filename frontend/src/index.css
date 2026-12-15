@@ -79,8 +79,8 @@
   font-family: inherit;
   transition: all 0.18s;
 }
-.age-tab:hover { border-color: #c00; color: #c00; }
-.age-tab.active { background: #c00; border-color: #c00; color: #fff; }
+.age-tab:hover { border-color: var(--primary); color: var(--primary); }
+.age-tab.active { background: var(--primary); border-color: var(--primary); color: #fff; }
 .age-tag-row {
   display: flex;
   flex-wrap: wrap;
@@ -100,8 +100,8 @@
   font-family: inherit;
   transition: all 0.15s;
 }
-.age-tag:hover { color: #c00; background: #fff0f0; border-color: #f4b8b8; }
-.age-tag.active { color: #c00; background: #fff0f0; border-color: #c00; }
+.age-tag:hover { color: var(--primary); background: var(--soft); border-color: var(--border); }
+.age-tag.active { color: var(--primary); background: var(--soft); border-color: var(--primary); }
 
 @keyframes popIn {
   from { transform: scale(0.85); opacity: 0; }

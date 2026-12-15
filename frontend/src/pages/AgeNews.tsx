@@ -49,7 +49,7 @@ export default function AgeNews() {
 
         <div style={{ fontSize: 13, color: '#888', marginBottom: 16, minHeight: 20 }}>
           {data && <>총 <strong style={{ color: '#1a1a1a' }}>{data.total}</strong>건의 뉴스</>}
-          {data && keyword && <> · <span style={{ color: '#c00' }}>「{keyword}」</span> 검색결과</>}
+          {data && keyword && <> · <span style={{ color: '#111111', fontWeight: 700 }}>「{keyword}」</span> 검색결과</>}
         </div>
 
         <NewsGrid items={loading ? undefined : data?.news_items} loading={loading} count={9} showDesc={false} empty="해당 조건의 뉴스가 없습니다." />
