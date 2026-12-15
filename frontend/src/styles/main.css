@@ -208,6 +208,8 @@ body::before {
   letter-spacing: 0.5px;
 }
 .cat-badge.small { font-size: 10px; padding: 2px 7px; }
+/* 카드 안 분류는 빨간 막대 대신 작은 글자 태그로 (카드 폭만큼 늘어나지 않게) */
+.card-body .cat-badge { align-self: flex-start; background: none; color: var(--red-h); padding: 0; font-size: 12px; letter-spacing: 0; }
 
 /* ── 섹션 헤더 ── */
 .section-header {

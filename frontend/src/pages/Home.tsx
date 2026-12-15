@@ -3,9 +3,11 @@ import { Link, useSearchParams } from 'react-router-dom'
 import { ArrowRight, CircleCheck, TrendingDown, TrendingUp } from 'lucide-react'
 import Layout from '../components/Layout'
 import { NewsGrid } from '../components/NewsCard'
+import { BestList, FeedTabs, LatestBlock, PopularTabs, SectionLinks, useFeedTab } from '../components/HomeBlocks'
+import '../styles/home.css'
 import { api } from '../lib/api'
 import { AGE_GROUPS, AGE_TAGS, type AgeGroup } from '../lib/age'
-import { fmtDate, fmtShort, usableImage } from '../lib/format'
+import { fmtDate, usableImage } from '../lib/format'
 import { backendSso } from '../components/Header'
 import type { NewsItem } from '../lib/types'
 import { useApi } from '../lib/useApi'
@@ -168,28 +170,6 @@ function MarketBox() {
   )
 }
 
-function PopularList({ items, kind }: { items: NewsItem[]; kind: 'like' | 'comment' }) {
-  return (
-    <div className="news-list">
-      {items.map((n) => (
-        <Link key={n.id} to={`/news/${n.id}`} className="news-list-item">
-          <div className="list-info">
-            {n.category_name && <span className="cat-badge small">{n.category_name}</span>}
-            <h4 className="list-title">{n.title}</h4>
-            <span className="list-date">
-              {kind === 'like'
-                ? <svg width="12" height="12" viewBox="0 0 20 20" fill="#c00" style={{ verticalAlign: -1 }}><path d="M10 17s-8-5.5-8-10a5 5 0 0110 0 5 5 0 0110 0c0 4.5-8 10-8 10z" /></svg>
-                : <svg width="12" height="12" viewBox="0 0 20 20" fill="none" stroke="#888" strokeWidth="2" style={{ verticalAlign: -1 }}><path d="M18 13a2 2 0 01-2 2H6l-4 4V4a2 2 0 012-2h12a2 2 0 012 2z" /></svg>}
-              {' '}{kind === 'like' ? n.like_count : n.comment_count}
-              &nbsp;·&nbsp;{fmtDate(n.created_at)}
-            </span>
-          </div>
-        </Link>
-      ))}
-    </div>
-  )
-}
-
 function Modal({ children }: { children: React.ReactNode }) {
   return (
     <div style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.45)', zIndex: 9999, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
@@ -206,61 +186,41 @@ export default function Home() {
   const { data, loading } = useApi<HomeData>('/api/v1/home')
   const [params, setParams] = useSearchParams()
   const closeModal = () => setParams({}, { replace: true })
+  const feed = useFeedTab(data?.news_items.slice(1))
   const ticker = data?.news_items.slice(0, 15).map((n) => ({ id: n.id, title: n.title }))
 
   return (
     <Layout ticker={ticker}>
       <div className="main-with-sidebar">
         <main className="main-content">
-          {data && data.big5_news.length > 0 && <Big5Slider items={data.big5_news} />}
-          {loading && !data && <div className="big5-slider-section skeleton" style={{ minHeight: 360 }} />}
+          <FeedTabs tab={feed.tab} setTab={feed.setTab} loggedIn={!!feed.user} mine={feed.mine} />
+          {feed.tab === 'all' && data && data.big5_news.length > 0 && <Big5Slider items={data.big5_news} />}
+          {feed.tab === 'all' && loading && !data && <div className="big5-slider-section skeleton" style={{ minHeight: 360 }} />}
 
           <section className="news-grid-section">
             <div className="section-header">
-              <h2>최신 뉴스</h2>
+              <h2>{feed.tab === 'all' ? '최신 뉴스' : '내 구독 뉴스'}</h2>
               <Link to="/news" className="more-link">전체보기 <ArrowRight size="1em" /></Link>
             </div>
-            <NewsGrid items={data?.news_items.slice(1, 7)} loading={loading} />
+            {feed.tab === 'mine' && (!feed.user || !feed.mine)
+              ? null
+              : <LatestBlock items={feed.filtered} loading={loading} />}
           </section>
+
+          <SectionLinks />
 
           <AgeSection />
 
-          <section className="category-section">
-            <div className="popular-grid">
-              <div className="popular-col">
-                <div className="section-header"><h2>좋아요 많은 뉴스</h2></div>
-                {data ? <PopularList items={data.top_liked} kind="like" /> : <ListSkeleton />}
-              </div>
-              <div className="popular-col">
-                <div className="section-header"><h2>댓글 많은 뉴스</h2></div>
-                {data ? <PopularList items={data.top_commented} kind="comment" /> : <ListSkeleton />}
-              </div>
-            </div>
-          </section>
+          <PopularTabs liked={data?.top_liked} commented={data?.top_commented} loading={loading} />
         </main>
 
         <div className="right-col">
           <div className="sidebar-sticky">
             <div className="sidebar-header">
-              <span className="sidebar-title">실시간 인기뉴스</span>
+              <span className="sidebar-title">실시간 BEST</span>
               <span className="sidebar-updated">조회수 기준</span>
             </div>
-            <ol className="sidebar-list">
-              {(data?.top_viewed ?? []).map((n, i) => (
-                <li key={n.id} className="sidebar-item">
-                  <Link to={`/news/${n.id}`} className="sidebar-link">
-                    <span className={`sidebar-rank${i === 0 ? ' rank-1' : i < 3 ? ' rank-top' : ''}`}>{i + 1}</span>
-                    <span className="sidebar-news-info">
-                      <span className="sidebar-news-title">{n.title}</span>
-                      {n.created_at && <span className="sidebar-news-time">{fmtShort(n.created_at)}</span>}
-                    </span>
-                  </Link>
-                </li>
-              ))}
-              {!data && Array.from({ length: 6 }, (_, i) => (
-                <li key={i} className="sidebar-item"><span className="skeleton skeleton-line" style={{ width: '90%', margin: '10px 0' }} /></li>
-              ))}
-            </ol>
+            <BestList items={data?.top_viewed} />
             <MarketBox />
           </div>
         </div>
@@ -292,14 +252,3 @@ export default function Home() {
     </Layout>
   )
 }
-
-function ListSkeleton() {
-  return (
-    <div className="news-list">
-      {Array.from({ length: 5 }, (_, i) => (
-        <div key={i} className="news-list-item"><span className="skeleton skeleton-line" style={{ width: '85%' }} /></div>
-      ))}
-    </div>
-  )
-}
-
