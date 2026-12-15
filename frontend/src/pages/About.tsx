@@ -13,7 +13,7 @@ export default function About() {
     <h1>NewsDeliver</h1>
     <div className="about-hero-rule-thin"></div>
     <p className="about-hero-desc">
-      Naver News API로 뉴스를 수집하고, Groq LLaMA 3.1이 요약하며,<br />
+      Naver News API로 뉴스를 수집하고, Groq(gpt-oss-20b)가 요약하며,<br />
       하루 두 번 구독자 맞춤 뉴스레터로 전달하는 백엔드 자동화 플랫폼.
     </p>
     <div className="about-hero-tags">
@@ -21,7 +21,7 @@ export default function About() {
       <span>FastAPI</span>
       <span>PostgreSQL</span>
       <span>React</span>
-      <span className="hl">Groq LLaMA 3.1</span>
+      <span className="hl">Groq gpt-oss-20b</span>
       <span>WebSocket</span>
       <span>OAuth 2.0</span>
     </div>
@@ -34,7 +34,7 @@ export default function About() {
   <div className="about-section">
     <div className="about-section-title">About</div>
     <h2>뉴스를 더 스마트하게</h2>
-    <p>하루에도 수천 건의 뉴스가 쏟아집니다. NewsDeliver는 네이버 뉴스 API로 9개 카테고리의 최신 기사를 2시간마다 자동 수집하고, AI가 핵심을 요약해 바쁜 일상 속에서도 꼭 필요한 뉴스만 빠르게 확인할 수 있도록 돕습니다.</p>
+    <p>하루에도 수천 건의 뉴스가 쏟아집니다. NewsDeliver는 네이버 뉴스 API로 9개 카테고리의 최신 기사를 30분마다 자동 수집하고, AI가 핵심을 요약해 바쁜 일상 속에서도 꼭 필요한 뉴스만 빠르게 확인할 수 있도록 돕습니다.</p>
     <div className="feature-grid">
       <div className="feature-card full-width">
         <div className="feature-icon">
@@ -42,7 +42,7 @@ export default function About() {
         </div>
         <div className="feature-card-body">
           <h3>AI 뉴스 요약</h3>
-          <p>Groq AI(LLaMA 3.1)가 긴 기사를 3~4줄로 핵심만 압축합니다. 요약 결과는 DB의 <code style={{ fontSize: '12px', background: '#f5f5f5', padding: '1px 5px', borderRadius: '3px' }}>ai_summary</code> 컬럼에 저장되어 재요청 시 API 재호출 없이 재사용됩니다.</p>
+          <p>Groq AI(gpt-oss-20b)가 긴 기사를 3~4줄로 핵심만 압축합니다. 요약 결과는 DB의 <code style={{ fontSize: '12px', background: '#f5f5f5', padding: '1px 5px', borderRadius: '3px' }}>ai_summary</code> 컬럼에 저장되어 재요청 시 API 재호출 없이 재사용됩니다.</p>
         </div>
       </div>
       <div className="feature-card">
@@ -60,7 +60,7 @@ export default function About() {
         </div>
         <div className="feature-card-body">
           <h3>실시간 자동 수집</h3>
-          <p>외부 크론이 2시간마다 수집 작업을 호출해 국내·해외 뉴스를 동시 수집. 오분류 기사 재분류 로직도 주기마다 실행.</p>
+          <p>외부 크론이 30분마다 수집 작업을 호출해 국내·해외 뉴스를 동시 수집. 오분류 기사 재분류 로직도 주기마다 실행.</p>
         </div>
       </div>
       <div className="feature-card">
@@ -102,7 +102,7 @@ export default function About() {
       <div className="pipeline-step">
         <div className="pipeline-step-num">STEP 01</div>
         <h4>뉴스 자동 수집</h4>
-        <p>외부 크론이 2시간마다 수집 엔드포인트를 호출.<br />
+        <p>외부 크론이 30분마다 수집 엔드포인트를 호출.<br />
         <code>Naver News API</code> + <code>RSS 피드</code> 파싱으로 국내·해외 뉴스를 동시 수집.</p>
       </div>
       <div className="pipeline-step">
@@ -114,7 +114,7 @@ export default function About() {
       <div className="pipeline-step">
         <div className="pipeline-step-num">STEP 03</div>
         <h4>Groq AI 요약</h4>
-        <p><code>Groq LLaMA 3.1</code> API로 긴 기사를 3~4줄로 압축.<br />
+        <p><code>Groq gpt-oss-20b</code> API로 긴 기사를 3~4줄로 압축.<br />
         DB의 <code>ai_summary</code> 컬럼에 저장해 요청마다 재호출 없이 재사용.</p>
       </div>
       <div className="pipeline-step">
@@ -224,7 +224,7 @@ export default function About() {
     </div>
     <div className="subsection-label">AI & External API</div>
     <div className="tech-stack">
-      <span className="tech-tag">Groq LLaMA 3.1</span>
+      <span className="tech-tag">Groq gpt-oss-20b</span>
       <span className="tech-tag">Naver News API</span>
       <span className="tech-tag">RSS 피드 파서</span>
       <span className="tech-tag">Open-Meteo (날씨)</span>
