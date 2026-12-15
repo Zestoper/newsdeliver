@@ -184,7 +184,7 @@ def signup(body: SignupBody):
 def home():
     with engine.connect() as conn:
         news_items = _rows(conn, """
-            SELECT n.id, n.title, n.image_url, LEFT(n.content, 300) AS content, n.created_at,
+            SELECT n.id, n.title, n.image_url, LEFT(n.content, 300) AS content, n.source, n.created_at,
                    c.name AS category_name
             FROM news n
             LEFT JOIN categories c ON n.category_id = c.id
@@ -215,7 +215,7 @@ def home():
             LIMIT 5
         """)
         top_viewed = _rows(conn, """
-            SELECT n.id, n.title, n.view_count, n.created_at, c.name AS category_name
+            SELECT n.id, n.title, n.source, n.view_count, n.created_at, c.name AS category_name
             FROM news n
             LEFT JOIN categories c ON n.category_id = c.id
             WHERE n.status = 'published' AND n.created_at >= NOW() - INTERVAL '14 days'
