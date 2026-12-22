@@ -4,6 +4,7 @@ import { ArrowLeft, CircleHelp, Clock, CreditCard, Handshake, Mail, MessageSquar
 import Layout from '../components/Layout'
 import { api, API_BASE, getToken, mediaUrl } from '../lib/api'
 import { useAuth } from '../lib/auth'
+import { usePolling } from '../lib/usePolling'
 import '../styles/contact.css'
 
 interface Room {
@@ -267,13 +268,9 @@ export default function Contact() {
   const [open, setOpen] = useState(false)
   const [unread, setUnread] = useState(0)
 
-  useEffect(() => {
-    if (!user) return
-    const check = () => api<{ count: number }>('/api/chat/unread').then((d) => setUnread(d.count)).catch(() => {})
-    check()
-    const t = setInterval(check, 15000)
-    return () => clearInterval(t)
-  }, [user])
+  usePolling(() => {
+    api<{ count: number }>('/api/chat/unread').then((d) => setUnread(d.count)).catch(() => {})
+  }, 60000, !!user)
 
   return (
     <Layout title="문의하기">
