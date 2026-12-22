@@ -1875,7 +1875,9 @@
                 }
             }
             updateChatBadge();
-            setInterval(updateChatBadge, 10000);
+            // 화면이 가려진 동안에는 확인하지 않는다 (DB가 쉬지 못해 무료 사용량을 다 쓰는 문제 방지)
+            setInterval(() => { if (!document.hidden) updateChatBadge(); }, 30000);
+            document.addEventListener('visibilitychange', () => { if (!document.hidden) updateChatBadge(); });
 
             // ── 신고 관리 ──
             async function loadReports() {

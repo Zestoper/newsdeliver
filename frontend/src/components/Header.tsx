@@ -3,6 +3,7 @@ import { Link, NavLink, useNavigate } from 'react-router-dom'
 import { Cloud, CloudDrizzle, CloudFog, CloudLightning, CloudRain, CloudSun, Snowflake, Sun, Thermometer, type LucideIcon } from 'lucide-react'
 import { api, API_BASE, getToken } from '../lib/api'
 import { useAuth } from '../lib/auth'
+import { usePolling } from '../lib/usePolling'
 import { LogoMark } from './Logo'
 
 const NAV = [
@@ -125,16 +126,12 @@ export default function Header({ ticker }: { ticker?: { id: number; title: strin
   }, [])
 
   // 읽지 않은 문의 수 (로그인했을 때만)
-  useEffect(() => {
-    if (!user) { setUnread(0); return }
-    let alive = true
-    const check = () => api<{ count?: number; rooms?: number }>('/api/chat/unread')
-      .then((d) => { if (alive) setUnread((user.role === 'admin' ? d.rooms : d.count) ?? 0) })
+  useEffect(() => { if (!user) setUnread(0) }, [user])
+  usePolling(() => {
+    api<{ count?: number; rooms?: number }>('/api/chat/unread')
+      .then((d) => setUnread((user?.role === 'admin' ? d.rooms : d.count) ?? 0))
       .catch(() => {})
-    check()
-    const t = setInterval(check, 15000)
-    return () => { alive = false; clearInterval(t) }
-  }, [user])
+  }, 60000, !!user)
 
   const today = new Date()
   const dateText = `${today.getFullYear()}년 ${String(today.getMonth() + 1).padStart(2, '0')}월 ${String(today.getDate()).padStart(2, '0')}일`
