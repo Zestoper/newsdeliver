@@ -88,7 +88,8 @@ def _reclassify_politics() -> int:
 
 def _fix_domestic_in_intl() -> int:
     """국제 카테고리에 잘못 들어간 국내 기사를 사회로 옮긴다 (여러 번 실행해도 안전).
-    해외 RSS 기사(is_global=1)와 영문 기사는 건드리지 않는다."""
+    해외 RSS 기사(is_global=1)와 영문 기사는 건드리지 않는다.
+    서버가 깨어날 때마다(약 30분) 실행되므로 최근 2일 기사만 보면 빠지지 않는다."""
     import re as _re
     from sqlalchemy import text as _text
     from app.services.naver_news import is_international
@@ -98,11 +99,11 @@ def _fix_domestic_in_intl() -> int:
         intl_id, social_id = ids.get("국제"), ids.get("사회")
         if not intl_id or not social_id:
             return 0
-        rows = conn.execute(_text(f"""
+        rows = conn.execute(_text("""
             SELECT n.id, n.title, LEFT(COALESCE(n.content, ''), 200) AS head
             FROM news n
             WHERE n.category_id = :cid AND COALESCE(n.is_global, 0) = 0
-              AND {_RECLASSIFY_WINDOW}
+              AND n.created_at >= NOW() - INTERVAL '2 days'
         """), {"cid": intl_id}).fetchall()
         move = [
             r.id for r in rows
