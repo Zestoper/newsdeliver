@@ -1,0 +1,22 @@
+# 사이트에 뉴스가 실제로 나오는지 하루 한 번 확인한다.
+# 실패하면 GitHub가 메일로 알려 준다. (newsdeliver-wake 는 서버를 깨우고 수집을 시키는 역할만 함)
+name: newsdeliver-healthcheck
+
+on:
+  schedule:
+    # UTC 23:47 = 한국 시간 08:47 (아침 뉴스레터 발송 뒤)
+    - cron: "47 23 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: 뉴스 확인
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v6
+      - name: 뉴스가 나오는지 확인
+        run: python3 -u .github/scripts/check_news.py
