@@ -30,6 +30,8 @@ upload_router = APIRouter(prefix="/api/admin", tags=["admin"], dependencies=[Dep
 
 # 뉴스레터 발송 상태 추적
 _newsletter_status = {"running": False, "message": "", "success": None}
+# 예약 발송과 관리자 버튼이 겹치거나 버튼을 연달아 눌러도 한 번에 하나만 발송한다
+_newsletter_lock = threading.Lock()
 
 
 # 뉴스레터에 쓰는 컬럼만 — AI 요약은 본문 앞 800자만 쓰므로 본문 전체를 가져오지 않는다 (DB 전송량 절약)
@@ -45,7 +47,8 @@ def _load_subscriber_articles() -> list[dict]:
     with engine.connect() as conn:
         # 1) 발송 대상 (구독자, 카테고리) 목록
         targets = conn.execute(text("""
-            SELECT s.email, cs.category_id, COALESCE(cs.is_global, 0) AS is_global,
+            -- 같은 메일 주소로 여러 번 구독돼 있어도 카테고리마다 한 통만 보낸다 (DISTINCT)
+            SELECT DISTINCT s.email, cs.category_id, COALESCE(cs.is_global, 0) AS is_global,
                    c.name AS category_name
             FROM subscriptions s
             JOIN category_subscriptions cs ON cs.user_id = s.user_id
@@ -150,8 +153,26 @@ def prewarm_newsletter_summaries(limit: int = 60) -> int:
     return done
 
 
+_NEWSLETTER_BUSY = {"success": False, "message": "이미 발송 중입니다. 잠시 후 다시 시도해주세요."}
+
+
 def run_newsletter_job(base_url: str | None = None) -> dict:
-    """뉴스레터 일괄 발송 — 스케줄러·외부 크론·API 엔드포인트 공용"""
+    """뉴스레터 일괄 발송 — 스케줄러·외부 크론 공용. 이미 발송 중이면 보내지 않는다."""
+    if not _newsletter_lock.acquire(blocking=False):
+        print("[뉴스레터] 이미 발송 중이라 건너뜀")
+        return dict(_NEWSLETTER_BUSY)
+    return _send_newsletter_locked(base_url)
+
+
+def _send_newsletter_locked(base_url: str | None = None) -> dict:
+    """_newsletter_lock을 잡은 상태에서만 호출한다. 끝나면 여기서 풀어 준다."""
+    try:
+        return _send_newsletter(base_url)
+    finally:
+        _newsletter_lock.release()
+
+
+def _send_newsletter(base_url: str | None = None) -> dict:
     base_url = base_url or public_base_url()
     _newsletter_status["running"] = True
     _newsletter_status["message"] = "구독자 정보 불러오는 중..."
@@ -213,10 +234,11 @@ def run_newsletter_job(base_url: str | None = None) -> dict:
 
 @router.post("/send-newsletter")
 def send_newsletter_api(request: Request):
-    if _newsletter_status["running"]:
-        return {"success": False, "message": "이미 발송 중입니다. 잠시 후 다시 시도해주세요."}
-    base_url = public_base_url()
-    threading.Thread(target=run_newsletter_job, args=(base_url,), daemon=True).start()
+    # 버튼을 누른 순간 잠근다 — 발송 스레드가 시작되기 전에 또 눌러도 겹치지 않게
+    if not _newsletter_lock.acquire(blocking=False):
+        return dict(_NEWSLETTER_BUSY)
+    _newsletter_status.update(running=True, success=None, message="발송 준비 중...")
+    threading.Thread(target=_send_newsletter_locked, args=(public_base_url(),), daemon=True).start()
     return {"success": True, "message": "뉴스레터 발송을 시작했습니다. AI 요약 생성 후 순차 발송됩니다."}
 
 
