@@ -1,5 +1,6 @@
 import { Link, useSearchParams } from 'react-router-dom'
 import Layout from '../components/Layout'
+import Maintenance from '../components/Maintenance'
 import { NewsGrid } from '../components/NewsCard'
 import Pagination from '../components/Pagination'
 import type { NewsPage } from '../lib/types'
@@ -12,7 +13,7 @@ export default function NewsList({ global = false }: { global?: boolean }) {
   const page = Math.max(1, Number(params.get('page')) || 1)
   const base = global ? '/global-news' : '/news'
   const q = new URLSearchParams({ page: String(page), ...(category ? { category } : {}) })
-  const { data, loading, error } = useApi<NewsPage>(`/api/v1${base}?${q}`)
+  const { data, loading, error, down, reload } = useApi<NewsPage>(`/api/v1${base}?${q}`)
   const title = global ? '해외뉴스' : '뉴스 목록'
 
   return (
@@ -32,7 +33,7 @@ export default function NewsList({ global = false }: { global?: boolean }) {
           ))}
         </div>
 
-        {error
+        {down ? <Maintenance onRetry={reload} /> : error
           ? <div className="empty-state"><p>{error}</p></div>
           : <NewsGrid items={loading ? undefined : data?.news_items} loading={loading} count={9} showSource={global} />}
 
