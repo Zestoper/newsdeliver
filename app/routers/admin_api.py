@@ -32,6 +32,11 @@ upload_router = APIRouter(prefix="/api/admin", tags=["admin"], dependencies=[Dep
 _newsletter_status = {"running": False, "message": "", "success": None}
 
 
+# 뉴스레터에 쓰는 컬럼만 — AI 요약은 본문 앞 800자만 쓰므로 본문 전체를 가져오지 않는다 (DB 전송량 절약)
+_ARTICLE_COLS = """id, title, source, image_url, link, category_id, is_global, created_at, ai_summary,
+                   category_name, rn, LEFT(content, 1200) AS content"""
+
+
 def _load_subscriber_articles() -> list[dict]:
     """구독자별 카테고리별로 최신 기사 5개씩 — 카테고리마다 별도 이메일 발송용.
 
@@ -52,7 +57,7 @@ def _load_subscriber_articles() -> list[dict]:
             return []
 
         # 2) 대상별로 아직 안 보낸 최신 기사 5개
-        unsent = conn.execute(text("""
+        unsent = conn.execute(text(f"""
             WITH t AS (
                 SELECT DISTINCT s.email, cs.category_id, COALESCE(cs.is_global, 0) AS t_global
                 FROM subscriptions s
@@ -74,12 +79,12 @@ def _load_subscriber_articles() -> list[dict]:
                     WHERE ns.email = t.email AND ns.news_id = n.id
                 )
             )
-            SELECT * FROM ranked WHERE rn <= 5 ORDER BY created_at DESC, id DESC
+            SELECT t_email, t_global, {_ARTICLE_COLS} FROM ranked WHERE rn <= 5 ORDER BY created_at DESC, id DESC
         """)).fetchall()
 
         # 3) 새 기사가 없을 때 재발송할 카테고리별 최근 5개
-        latest = conn.execute(text("""
-            SELECT * FROM (
+        latest = conn.execute(text(f"""
+            SELECT {_ARTICLE_COLS} FROM (
                 SELECT n.*, c.name AS category_name,
                        ROW_NUMBER() OVER (
                            PARTITION BY n.category_id, COALESCE(n.is_global, 0)

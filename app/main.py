@@ -41,6 +41,11 @@ _POLITICS_TERMS = [
     "mass shooting", "shooting rampage", "gunman",
 ]
 
+# 재분류는 최근 기사만 본다 — 예전 기사는 이미 정리됐다.
+# 전체 기사를 매번 읽으면 Neon 무료 한도(월 전송량 5GB · 컴퓨트 100시간)를 다 쓰게 된다.
+_RECLASSIFY_WINDOW = "n.created_at >= NOW() - INTERVAL '7 days'"
+
+
 def _reclassify_politics() -> int:
     from sqlalchemy import text as _text
     from app.services.global_news import _REROUTE_ECO, _REROUTE_INTL, _kw_match
@@ -55,9 +60,10 @@ def _reclassify_politics() -> int:
             for r in conn.execute(_text("SELECT id, name FROM categories")).fetchall()
         }
         rows = conn.execute(_text(f"""
-            SELECT n.id, n.title, n.content FROM news n
+            SELECT n.id, n.title, LEFT(n.content, 500) AS content FROM news n
             JOIN categories c ON n.category_id = c.id
             WHERE c.name IN ('문화', '예술', '연예', 'IT', '스포츠', '사회')
+              AND {_RECLASSIFY_WINDOW}
               AND ({conditions})
         """), params).fetchall()
         reclassified = 0
@@ -92,10 +98,11 @@ def _fix_domestic_in_intl() -> int:
         intl_id, social_id = ids.get("국제"), ids.get("사회")
         if not intl_id or not social_id:
             return 0
-        rows = conn.execute(_text("""
-            SELECT id, title, LEFT(COALESCE(content, ''), 200) AS head
-            FROM news
-            WHERE category_id = :cid AND COALESCE(is_global, 0) = 0
+        rows = conn.execute(_text(f"""
+            SELECT n.id, n.title, LEFT(COALESCE(n.content, ''), 200) AS head
+            FROM news n
+            WHERE n.category_id = :cid AND COALESCE(n.is_global, 0) = 0
+              AND {_RECLASSIFY_WINDOW}
         """), {"cid": intl_id}).fetchall()
         move = [
             r.id for r in rows
@@ -317,6 +324,7 @@ def _run_migrations() -> None:
             try:
                 r = conn.execute(text(
                     "UPDATE news SET is_global = 0 WHERE naver_link IS NOT NULL AND naver_link != ''"
+                    " AND is_global IS DISTINCT FROM 0"  # 바꿀 것만 (전체를 다시 쓰지 않게)
                 ))
                 conn.commit()
                 if r.rowcount:
@@ -333,6 +341,7 @@ def _run_migrations() -> None:
                     WHERE news.category_id = c.id
                       AND c.name IN ('문화', '예술')
                       AND news.naver_link IS NOT NULL AND news.naver_link != ''
+                      AND news.is_global IS DISTINCT FROM 0
                 """))
                 conn.commit()
                 if r.rowcount:
