@@ -469,7 +469,8 @@ app = FastAPI(title="News Delivery MVP", lifespan=lifespan)
 # (이메일·북마크·검색엔진에 남아 있는 옛 링크 대응. 관리자·언론사 작성 페이지는 서버에 그대로 둔다)
 import re as _re
 from fastapi import Request as _Request
-from fastapi.responses import RedirectResponse as _Redirect
+from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse as _Redirect
+from sqlalchemy.exc import OperationalError
 
 _FRONTEND_PAGES = _re.compile(
     r"^/(|news|news/\d+|global-news|search|about|contact|login|signup|subscribe|mypage|"
@@ -504,6 +505,18 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+
+# DB에 연결하지 못하면(Neon 무료 한도 초과 등) 화면이 "점검 중"을 보여 줄 수 있게 구분되는 응답을 준다.
+# 그냥 두면 CORS 헤더 없는 500이 나가서 브라우저는 서버가 잠든 것과 구분하지 못한다.
+@app.exception_handler(OperationalError)
+async def _db_unavailable(request: _Request, exc: OperationalError):
+    print(f"❌ DB 오류 {request.method} {request.url.path}: {exc.orig}")
+    message = "현재 점검 중이에요. 잠시 후 다시 시도해 주세요."
+    if "text/html" in request.headers.get("accept", ""):
+        return HTMLResponse(f'<meta charset="utf-8"><p style="padding:48px;text-align:center;font-family:sans-serif">{message}</p>', status_code=503)
+    return JSONResponse({"detail": message, "code": "maintenance"}, status_code=503)
+
 
 app.mount("/static", StaticFiles(directory=BASE_DIR / "static"), name="static")
 app.include_router(oauth_router)

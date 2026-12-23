@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { ArrowRight, CircleCheck, TrendingDown, TrendingUp } from 'lucide-react'
 import Layout from '../components/Layout'
+import Maintenance from '../components/Maintenance'
 import { NewsGrid } from '../components/NewsCard'
 import { BestList, FeedTabs, LatestBlock, PopularTabs, SectionLinks, useFeedTab } from '../components/HomeBlocks'
 import '../styles/home.css'
@@ -183,11 +184,15 @@ function Modal({ children }: { children: React.ReactNode }) {
 const modalBtn: React.CSSProperties = { borderRadius: 8, padding: '12px 24px', fontSize: 14, fontWeight: 700, fontFamily: 'inherit', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', cursor: 'pointer', border: 'none' }
 
 export default function Home() {
-  const { data, loading } = useApi<HomeData>('/api/v1/home')
+  const { data, loading, down, reload } = useApi<HomeData>('/api/v1/home')
   const [params, setParams] = useSearchParams()
   const closeModal = () => setParams({}, { replace: true })
   const feed = useFeedTab(data?.news_items.slice(1))
   const ticker = data?.news_items.slice(0, 15).map((n) => ({ id: n.id, title: n.title }))
+
+  if (down && !data) {
+    return <Layout><main className="main-content"><Maintenance onRetry={reload} /></main></Layout>
+  }
 
   return (
     <Layout ticker={ticker}>

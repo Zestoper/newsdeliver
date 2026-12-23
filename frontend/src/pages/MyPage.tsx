@@ -2,6 +2,7 @@ import { useEffect, useState, type FormEvent, type ReactNode } from 'react'
 import { Link, Navigate, useNavigate } from 'react-router-dom'
 import { CircleCheck } from 'lucide-react'
 import Layout from '../components/Layout'
+import Maintenance from '../components/Maintenance'
 import { api } from '../lib/api'
 import { useAuth } from '../lib/auth'
 import { fmtDate } from '../lib/format'
@@ -51,7 +52,7 @@ function Notice({ ok, children }: { ok: boolean; children: ReactNode }) {
 export default function MyPage() {
   const { user, refresh, logout } = useAuth()
   const navigate = useNavigate()
-  const { data } = useApi<MyData>(user ? '/api/v1/mypage' : null)
+  const { data, down, reload } = useApi<MyData>(user ? '/api/v1/mypage' : null)
   const [profile, setProfile] = useState({ name: '', email: '', tel: '' })
   const [profileMsg, setProfileMsg] = useState<{ ok: boolean; text: string } | null>(null)
   const [pw, setPw] = useState({ current_pw: '', new_pw: '', new_pw_confirm: '' })
@@ -89,6 +90,10 @@ export default function MyPage() {
     await api('/api/v1/mypage', { method: 'DELETE' })
     logout()
     navigate('/')
+  }
+
+  if (down && !data) {
+    return <Layout title="마이페이지"><main className="main-content"><Maintenance onRetry={reload} /></main></Layout>
   }
 
   const sub = data?.subscription

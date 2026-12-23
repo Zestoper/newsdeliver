@@ -1,6 +1,7 @@
 import { Link, Navigate, useParams, useSearchParams } from 'react-router-dom'
 import { ArrowLeft } from 'lucide-react'
 import Layout from '../components/Layout'
+import Maintenance from '../components/Maintenance'
 import { NewsGrid } from '../components/NewsCard'
 import Pagination from '../components/Pagination'
 import { AGE_GROUPS, AGE_TAGS, type AgeGroup } from '../lib/age'
@@ -16,7 +17,7 @@ export default function AgeNews() {
   const page = Math.max(1, Number(params.get('page')) || 1)
   const valid = (AGE_GROUPS as readonly { key: string }[]).some((g) => g.key === group)
   const q = new URLSearchParams({ page: String(page), ...(keyword ? { keyword } : {}) })
-  const { data, loading } = useApi<AgeData>(valid ? `/api/v1/age-news/${group}?${q}` : null)
+  const { data, loading, down, reload } = useApi<AgeData>(valid ? `/api/v1/age-news/${group}?${q}` : null)
   if (!valid) return <Navigate to="/age-news/teen" replace />
   const kwQs = keyword ? `&keyword=${encodeURIComponent(keyword)}` : ''
 
@@ -52,7 +53,9 @@ export default function AgeNews() {
           {data && keyword && <> · <span style={{ color: '#111111', fontWeight: 700 }}>「{keyword}」</span> 검색결과</>}
         </div>
 
-        <NewsGrid items={loading ? undefined : data?.news_items} loading={loading} count={9} showDesc={false} empty="해당 조건의 뉴스가 없습니다." />
+        {down
+          ? <Maintenance onRetry={reload} />
+          : <NewsGrid items={loading ? undefined : data?.news_items} loading={loading} count={9} showDesc={false} empty="해당 조건의 뉴스가 없습니다." />}
 
         {data && <Pagination page={data.page} totalPages={data.total_pages} href={(p) => `/age-news/${group}?page=${p}${kwQs}`} />}
       </main>

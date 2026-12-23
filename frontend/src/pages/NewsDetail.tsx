@@ -2,6 +2,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState, type FormEve
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { CornerDownLeft, CornerDownRight, Eye, FileText, Heart } from 'lucide-react'
 import Layout from '../components/Layout'
+import Maintenance from '../components/Maintenance'
 import { api, form } from '../lib/api'
 import { useAuth } from '../lib/auth'
 import { fmtDate, fmtLong, usableImage } from '../lib/format'
@@ -248,7 +249,7 @@ export default function NewsDetail() {
   const newsId = Number(id)
   const navigate = useNavigate()
   const { user } = useAuth()
-  const { data, loading, error } = useApi<Detail>(`/api/v1/news/${newsId}`)
+  const { data, loading, error, down, reload } = useApi<Detail>(`/api/v1/news/${newsId}`)
   const [like, setLike] = useState<{ liked: boolean; count: number } | null>(null)
   const [saved, setSaved] = useState<boolean | null>(null)
   const [copied, setCopied] = useState(false)
@@ -305,7 +306,8 @@ export default function NewsDetail() {
               {Array.from({ length: 6 }, (_, i) => <span key={i} className="skeleton skeleton-line" style={{ width: `${90 - i * 5}%` }} />)}
             </div>
           )}
-          {error && <p className="detail-empty">뉴스를 찾을 수 없습니다.</p>}
+          {down && !data && <Maintenance onRetry={reload} />}
+          {error && !down && <p className="detail-empty">뉴스를 찾을 수 없습니다.</p>}
 
           {news && (
             <>

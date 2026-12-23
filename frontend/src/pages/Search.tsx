@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import Layout from '../components/Layout'
+import Maintenance from '../components/Maintenance'
 import { excerpt } from '../lib/format'
 import type { NewsItem } from '../lib/types'
 import { useApi } from '../lib/useApi'
@@ -18,7 +19,7 @@ export default function Search() {
   const [input, setInput] = useState(q)
   const [sel, setSel] = useState(source)
   const qs = new URLSearchParams({ ...(q ? { q } : {}), ...(source ? { source } : {}) })
-  const { data, loading } = useApi<SearchData>(`/api/v1/search?${qs}`)
+  const { data, loading, down, reload } = useApi<SearchData>(`/api/v1/search?${qs}`)
 
   const submit = (e: FormEvent) => {
     e.preventDefault()
@@ -43,7 +44,7 @@ export default function Search() {
           </form>
 
           <div className="search-result-info">
-            {(q || source) && data && (
+            {(q || source) && data && !down && (
               <p>
                 {q && <><strong>"{q}"</strong> </>}
                 {source && <>· <strong>{source}</strong> </>}
@@ -52,11 +53,12 @@ export default function Search() {
             )}
           </div>
 
+          {down && <Maintenance onRetry={reload} />}
           <ul className="search-list">
             {loading && !data && Array.from({ length: 5 }, (_, i) => (
               <li key={i} className="search-item"><span className="skeleton skeleton-line" style={{ width: '80%', margin: 18 }} /></li>
             ))}
-            {data?.news_items.map((n) => (
+            {!down && data?.news_items.map((n) => (
               <li key={n.id} className="search-item">
                 <Link to={`/news/${n.id}`}>
                   <div className="search-item-header">
@@ -68,7 +70,7 @@ export default function Search() {
                 </Link>
               </li>
             ))}
-            {data && data.news_items.length === 0 && <li className="search-empty">검색 결과가 없어요.</li>}
+            {!down && data && data.news_items.length === 0 && <li className="search-empty">검색 결과가 없어요.</li>}
           </ul>
         </div>
       </main>

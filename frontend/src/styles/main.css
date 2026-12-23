@@ -466,6 +466,42 @@ body::before {
   border: 1px solid var(--border);
 }
 
+/* ── 점검 안내 ── */
+.maintenance {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 88px 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.maintenance-icon {
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  margin-bottom: 20px;
+  border-radius: 50%;
+  background: var(--soft);
+  color: var(--primary);
+}
+.maintenance h2 { font-size: 22px; font-weight: 800; color: var(--text); margin-bottom: 10px; }
+.maintenance p { font-size: 15px; line-height: 1.7; color: var(--muted); margin-bottom: 24px; }
+.maintenance button {
+  padding: 12px 28px;
+  border: none;
+  border-radius: 8px;
+  background: var(--primary);
+  color: #fff;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.maintenance button:hover { background: var(--primary-h); }
+
 /* ── 페이지네이션 ── */
 .pagination { display: flex; justify-content: center; align-items: center; gap: 6px; margin: 32px 0 16px; flex-wrap: wrap; }
 .page-btn {

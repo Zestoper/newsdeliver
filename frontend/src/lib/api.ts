@@ -33,6 +33,17 @@ export class ApiError extends Error {
 // Render 무료 서버는 잠들어 있으면 깨어나는 동안 연결이 끊기거나 502/503을 돌려준다.
 // 조회(GET) 요청은 바로 실패로 보여주지 않고 서버가 깨어날 때까지(최대 약 90초) 다시 시도한다.
 const WAKE_STATUSES = new Set([502, 503, 504])
+// 서버는 켜졌지만 DB가 멈춘 상태(app/main.py의 _db_unavailable) — 기다려도 소용없으니 다시 시도하지 않는다
+async function isMaintenance(res: Response): Promise<boolean> {
+  if (res.status !== 503) return false
+  return res.clone().json().then((d) => d?.code === 'maintenance', () => false)
+}
+
+// 요청한 내용의 문제(4xx)가 아니라 서버 쪽 문제로 실패했는지
+export function isServerDown(e: unknown): boolean {
+  return !(e instanceof ApiError) || e.status >= 500
+}
+
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms))
 
 async function fetchWaking(url: string, init: RequestInit, retry: boolean): Promise<Response> {
@@ -41,6 +52,7 @@ async function fetchWaking(url: string, init: RequestInit, retry: boolean): Prom
     try {
       const res = await fetch(url, init)
       if (!retry || !WAKE_STATUSES.has(res.status) || Date.now() > deadline) return res
+      if (await isMaintenance(res)) return res
     } catch (e) {
       if (!retry || Date.now() > deadline) throw e
     }
@@ -64,7 +76,12 @@ export async function api<T = unknown>(path: string, options: { method?: string;
   const method = options.method ?? 'GET'
   const res = await fetchWaking(`${API_BASE}${path}`, { method, headers, body }, method === 'GET')
   const text = await res.text()
-  const data = text ? JSON.parse(text) : null
+  let data = null
+  try {
+    data = text ? JSON.parse(text) : null
+  } catch (e) {
+    if (res.ok) throw e // 오류 응답은 JSON이 아닐 수 있다 (예: Internal Server Error)
+  }
   if (!res.ok) {
     const detail = data && typeof data.detail === 'string' ? data.detail : '요청을 처리하지 못했어요.'
     throw new ApiError(res.status, detail)

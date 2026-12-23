@@ -2,6 +2,7 @@ import { useRef, useState, type FormEvent } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { Check, CircleCheck, Lock, TriangleAlert } from 'lucide-react'
 import Layout from '../components/Layout'
+import Maintenance from '../components/Maintenance'
 import { api } from '../lib/api'
 import { useAuth } from '../lib/auth'
 import type { Category } from '../lib/types'
@@ -77,7 +78,7 @@ function Benefits() {
 export default function Subscribe() {
   const { user } = useAuth()
   const [params] = useSearchParams()
-  const { data, reload, setData } = useApi<SubState>('/api/v1/subscribe')
+  const { data, down, reload, setData } = useApi<SubState>('/api/v1/subscribe')
   const [tab, setTab] = useState<'domestic' | 'global'>('domestic')
   const [result, setResult] = useState<{ text: string; ok: boolean } | null>(null)
   const [email, setEmail] = useState('')
@@ -163,6 +164,10 @@ export default function Subscribe() {
   const cats = (data?.categories ?? []).filter((c) => CAT_LIST.includes(c.name))
   const subscribedIds = tab === 'global' ? data?.global_subscribed_ids ?? [] : data?.domestic_subscribed_ids ?? []
   const subscribed = !!data?.is_subscribed
+
+  if (down && !data) {
+    return <Layout title="구독하기"><main className="main-content"><Maintenance onRetry={reload} /></main></Layout>
+  }
 
   return (
     <Layout title="구독하기">
